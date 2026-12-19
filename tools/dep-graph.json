@@ -1,0 +1,957 @@
+{
+  "includes": {
+    "403.php": [
+      "includes/layout.php"
+    ],
+    "404.php": [
+      "includes/layout.php"
+    ],
+    "Madar updater – local-update.php": [
+      "includes/auth.php"
+    ],
+    "about.php": [
+      "includes/auth.php",
+      "includes/layout.php"
+    ],
+    "admin/_section_tpl.php": [],
+    "admin/achievements.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "admin/advisors.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php",
+      "includes/log.php"
+    ],
+    "admin/chat_users.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php",
+      "includes/log.php"
+    ],
+    "admin/dashboard.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php",
+      "includes/meetings.php",
+      "includes/online_sessions.php"
+    ],
+    "admin/exam_builder.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php",
+      "admin/_section_tpl.php"
+    ],
+    "admin/exam_results.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php",
+      "includes/result_view.php"
+    ],
+    "admin/exams.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "admin/guide.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/models.php"
+    ],
+    "admin/internal_exam_reports.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/internal_exam_analysis.php"
+    ],
+    "admin/logs.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php",
+      "includes/log.php"
+    ],
+    "admin/messages.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/chat_view.php"
+    ],
+    "admin/mock_exam_reports.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/mock_exam.php"
+    ],
+    "admin/online_sessions.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/online_sessions.php",
+      "includes/panel_layout.php",
+      "includes/log.php"
+    ],
+    "admin/plan_builder.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "admin/plans.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "admin/reports.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "admin/reviews.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/review_scheduler.php",
+      "includes/panel_layout.php",
+      "403.php"
+    ],
+    "admin/schedule_meeting.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/meetings.php"
+    ],
+    "admin/settings.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php",
+      "includes/log.php"
+    ],
+    "admin/student_action.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/log.php"
+    ],
+    "admin/student_report_pdf.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/reporting.php",
+      "includes/helpers.php",
+      "includes/icons.php",
+      "includes/log.php",
+      "403.php"
+    ],
+    "admin/student_reports.php": [
+      "includes/auth.php",
+      "includes/reporting.php",
+      "includes/panel_layout.php",
+      "403.php"
+    ],
+    "admin/students.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "api/achievement_recipients.php": [
+      "includes/auth.php",
+      "includes/models.php"
+    ],
+    "api/achievements.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/log.php"
+    ],
+    "api/chapters.php": [
+      "includes/auth.php",
+      "includes/models.php"
+    ],
+    "api/check_status.php": [
+      "includes/auth.php"
+    ],
+    "api/exam_builder.php": [
+      "includes/auth.php",
+      "includes/models.php"
+    ],
+    "api/exam_file.php": [
+      "includes/auth.php",
+      "includes/models.php"
+    ],
+    "api/exam_take.php": [
+      "includes/auth.php",
+      "includes/models.php"
+    ],
+    "api/live.php": [
+      "includes/auth.php",
+      "includes/models.php"
+    ],
+    "api/messages.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/log.php"
+    ],
+    "api/mood.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/log.php"
+    ],
+    "api/notifications.php": [
+      "includes/auth.php",
+      "includes/review_scheduler.php"
+    ],
+    "api/online_p2p.php": [
+      "includes/auth.php",
+      "includes/online_sessions.php",
+      "includes/helpers.php"
+    ],
+    "api/online_room.php": [
+      "includes/auth.php",
+      "includes/online_sessions.php",
+      "includes/helpers.php"
+    ],
+    "api/profile.php": [
+      "includes/auth.php",
+      "includes/log.php"
+    ],
+    "api/push_subscription.php": [
+      "includes/auth.php",
+      "includes/web_push.php"
+    ],
+    "api/reports.php": [
+      "includes/auth.php",
+      "includes/reporting.php"
+    ],
+    "api/reviews.php": [
+      "includes/auth.php",
+      "includes/review_scheduler.php"
+    ],
+    "api/tasks.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/reporting.php",
+      "includes/review_scheduler.php",
+      "includes/log.php"
+    ],
+    "auth/login.php": [
+      "includes/auth.php",
+      "includes/layout.php",
+      "includes/log.php"
+    ],
+    "auth/logout.php": [
+      "includes/auth.php",
+      "includes/log.php"
+    ],
+    "auth/pending.php": [
+      "includes/auth.php",
+      "includes/layout.php"
+    ],
+    "auth/register.php": [
+      "includes/auth.php",
+      "includes/layout.php",
+      "includes/log.php"
+    ],
+    "config/config.php": [],
+    "contact.php": [
+      "includes/auth.php",
+      "includes/layout.php"
+    ],
+    "includes/auth.php": [
+      "config/config.php",
+      "includes/db.php",
+      "includes/helpers.php",
+      "403.php",
+      "includes/web_push.php"
+    ],
+    "includes/chapter_data.php": [],
+    "includes/chat_view.php": [],
+    "includes/db.php": [
+      "config/config.php"
+    ],
+    "includes/helpers.php": [
+      "config/config.php"
+    ],
+    "includes/icons.php": [],
+    "includes/internal_exam_analysis.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/mock_exam.php"
+    ],
+    "includes/layout.php": [
+      "includes/helpers.php",
+      "includes/icons.php"
+    ],
+    "includes/log.php": [
+      "includes/db.php",
+      "includes/helpers.php"
+    ],
+    "includes/meetings.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/sms.php"
+    ],
+    "includes/mock_exam.php": [
+      "includes/auth.php",
+      "includes/helpers.php",
+      "includes/models.php"
+    ],
+    "includes/models.php": [
+      "includes/db.php",
+      "includes/helpers.php",
+      "includes/planner_settings.php",
+      "includes/chapter_data.php"
+    ],
+    "includes/online_sessions.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/helpers.php"
+    ],
+    "includes/panel_layout.php": [
+      "includes/auth.php",
+      "includes/layout.php",
+      "includes/reporting.php"
+    ],
+    "includes/planner_settings.php": [],
+    "includes/reporting.php": [
+      "includes/models.php"
+    ],
+    "includes/result_view.php": [],
+    "includes/review_scheduler.php": [
+      "includes/auth.php",
+      "includes/models.php"
+    ],
+    "includes/room_error.php": [],
+    "includes/sms.php": [
+      "config/config.php",
+      "includes/db.php",
+      "includes/helpers.php",
+      "includes/planner_settings.php"
+    ],
+    "includes/web_push.php": [
+      "config/config.php",
+      "includes/db.php"
+    ],
+    "index.php": [
+      "includes/auth.php",
+      "includes/layout.php"
+    ],
+    "install.php": [
+      "config/config.php",
+      "includes/helpers.php",
+      "includes/layout.php"
+    ],
+    "manifest.php": [
+      "config/config.php"
+    ],
+    "offline.php": [
+      "includes/layout.php"
+    ],
+    "online_room.php": [
+      "includes/auth.php",
+      "includes/online_sessions.php",
+      "includes/helpers.php",
+      "includes/icons.php"
+    ],
+    "privacy.php": [
+      "includes/auth.php",
+      "includes/layout.php"
+    ],
+    "pwa_help.php": [
+      "includes/auth.php",
+      "includes/layout.php"
+    ],
+    "scripts/generate_vapid_keys.php": [],
+    "services.php": [
+      "includes/auth.php",
+      "includes/layout.php"
+    ],
+    "sitemap.php": [],
+    "student/_modals.php": [],
+    "student/achievements.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "student/dashboard.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/reporting.php",
+      "includes/review_scheduler.php",
+      "includes/panel_layout.php",
+      "includes/meetings.php",
+      "includes/online_sessions.php",
+      "student/_modals.php"
+    ],
+    "student/exam.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/layout.php"
+    ],
+    "student/exam_analyses.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php"
+    ],
+    "student/exam_pdf.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/helpers.php"
+    ],
+    "student/exam_result.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php",
+      "includes/result_view.php"
+    ],
+    "student/exam_solution_pdf.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/helpers.php"
+    ],
+    "student/exams.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "student/guide.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/models.php"
+    ],
+    "student/internal_exam_analysis.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/internal_exam_analysis.php"
+    ],
+    "student/internal_exam_analysis_pdf.php": [
+      "includes/auth.php",
+      "includes/internal_exam_analysis.php",
+      "includes/icons.php"
+    ],
+    "student/meetings.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/meetings.php",
+      "includes/online_sessions.php"
+    ],
+    "student/messages.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/chat_view.php"
+    ],
+    "student/mock_exam.php": [
+      "includes/auth.php",
+      "includes/panel_layout.php",
+      "includes/mock_exam.php"
+    ],
+    "student/mock_exam_pdf.php": [
+      "includes/auth.php",
+      "includes/mock_exam.php",
+      "includes/icons.php"
+    ],
+    "student/online_sessions.php": [
+      "includes/auth.php",
+      "includes/online_sessions.php",
+      "includes/panel_layout.php"
+    ],
+    "student/plan.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php",
+      "student/_modals.php"
+    ],
+    "student/plan_pdf.php": [
+      "includes/auth.php",
+      "includes/models.php"
+    ],
+    "student/profile.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "student/progress.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "student/ranks.php": [
+      "includes/auth.php",
+      "includes/models.php",
+      "includes/panel_layout.php"
+    ],
+    "student/reports.php": [
+      "includes/auth.php",
+      "includes/reporting.php",
+      "includes/panel_layout.php"
+    ],
+    "student/reviews.php": [
+      "includes/auth.php",
+      "includes/review_scheduler.php",
+      "includes/panel_layout.php"
+    ],
+    "student/student_report_pdf.php": [
+      "admin/student_report_pdf.php"
+    ],
+    "terms.php": [
+      "includes/auth.php",
+      "includes/layout.php"
+    ],
+    "test_online.php": [
+      "includes/auth.php",
+      "includes/online_sessions.php",
+      "includes/helpers.php"
+    ],
+    "test_simple_room.php": [
+      "includes/auth.php",
+      "includes/online_sessions.php",
+      "includes/helpers.php",
+      "includes/icons.php"
+    ]
+  },
+  "includedBy": {
+    "includes/layout.php": [
+      "403.php",
+      "404.php",
+      "about.php",
+      "auth/login.php",
+      "auth/pending.php",
+      "auth/register.php",
+      "contact.php",
+      "includes/panel_layout.php",
+      "index.php",
+      "install.php",
+      "offline.php",
+      "privacy.php",
+      "pwa_help.php",
+      "services.php",
+      "student/exam.php",
+      "terms.php"
+    ],
+    "includes/auth.php": [
+      "Madar updater – local-update.php",
+      "about.php",
+      "admin/achievements.php",
+      "admin/advisors.php",
+      "admin/chat_users.php",
+      "admin/dashboard.php",
+      "admin/exam_builder.php",
+      "admin/exam_results.php",
+      "admin/exams.php",
+      "admin/guide.php",
+      "admin/internal_exam_reports.php",
+      "admin/logs.php",
+      "admin/messages.php",
+      "admin/mock_exam_reports.php",
+      "admin/online_sessions.php",
+      "admin/plan_builder.php",
+      "admin/plans.php",
+      "admin/reports.php",
+      "admin/reviews.php",
+      "admin/schedule_meeting.php",
+      "admin/settings.php",
+      "admin/student_action.php",
+      "admin/student_report_pdf.php",
+      "admin/student_reports.php",
+      "admin/students.php",
+      "api/achievement_recipients.php",
+      "api/achievements.php",
+      "api/chapters.php",
+      "api/check_status.php",
+      "api/exam_builder.php",
+      "api/exam_file.php",
+      "api/exam_take.php",
+      "api/live.php",
+      "api/messages.php",
+      "api/mood.php",
+      "api/notifications.php",
+      "api/online_p2p.php",
+      "api/online_room.php",
+      "api/profile.php",
+      "api/push_subscription.php",
+      "api/reports.php",
+      "api/reviews.php",
+      "api/tasks.php",
+      "auth/login.php",
+      "auth/logout.php",
+      "auth/pending.php",
+      "auth/register.php",
+      "contact.php",
+      "includes/internal_exam_analysis.php",
+      "includes/meetings.php",
+      "includes/mock_exam.php",
+      "includes/online_sessions.php",
+      "includes/panel_layout.php",
+      "includes/review_scheduler.php",
+      "index.php",
+      "online_room.php",
+      "privacy.php",
+      "pwa_help.php",
+      "services.php",
+      "student/achievements.php",
+      "student/dashboard.php",
+      "student/exam.php",
+      "student/exam_analyses.php",
+      "student/exam_pdf.php",
+      "student/exam_result.php",
+      "student/exam_solution_pdf.php",
+      "student/exams.php",
+      "student/guide.php",
+      "student/internal_exam_analysis.php",
+      "student/internal_exam_analysis_pdf.php",
+      "student/meetings.php",
+      "student/messages.php",
+      "student/mock_exam.php",
+      "student/mock_exam_pdf.php",
+      "student/online_sessions.php",
+      "student/plan.php",
+      "student/plan_pdf.php",
+      "student/profile.php",
+      "student/progress.php",
+      "student/ranks.php",
+      "student/reports.php",
+      "student/reviews.php",
+      "terms.php",
+      "test_online.php",
+      "test_simple_room.php"
+    ],
+    "includes/models.php": [
+      "admin/achievements.php",
+      "admin/advisors.php",
+      "admin/chat_users.php",
+      "admin/dashboard.php",
+      "admin/exam_builder.php",
+      "admin/exam_results.php",
+      "admin/exams.php",
+      "admin/guide.php",
+      "admin/logs.php",
+      "admin/online_sessions.php",
+      "admin/plan_builder.php",
+      "admin/plans.php",
+      "admin/reports.php",
+      "admin/reviews.php",
+      "admin/settings.php",
+      "admin/student_action.php",
+      "admin/student_report_pdf.php",
+      "admin/students.php",
+      "api/achievement_recipients.php",
+      "api/achievements.php",
+      "api/chapters.php",
+      "api/exam_builder.php",
+      "api/exam_file.php",
+      "api/exam_take.php",
+      "api/live.php",
+      "api/messages.php",
+      "api/mood.php",
+      "api/tasks.php",
+      "includes/internal_exam_analysis.php",
+      "includes/meetings.php",
+      "includes/mock_exam.php",
+      "includes/online_sessions.php",
+      "includes/reporting.php",
+      "includes/review_scheduler.php",
+      "student/achievements.php",
+      "student/dashboard.php",
+      "student/exam.php",
+      "student/exam_pdf.php",
+      "student/exam_result.php",
+      "student/exam_solution_pdf.php",
+      "student/exams.php",
+      "student/guide.php",
+      "student/plan.php",
+      "student/plan_pdf.php",
+      "student/profile.php",
+      "student/progress.php",
+      "student/ranks.php"
+    ],
+    "includes/panel_layout.php": [
+      "admin/achievements.php",
+      "admin/advisors.php",
+      "admin/chat_users.php",
+      "admin/dashboard.php",
+      "admin/exam_builder.php",
+      "admin/exam_results.php",
+      "admin/exams.php",
+      "admin/guide.php",
+      "admin/internal_exam_reports.php",
+      "admin/logs.php",
+      "admin/messages.php",
+      "admin/mock_exam_reports.php",
+      "admin/online_sessions.php",
+      "admin/plan_builder.php",
+      "admin/plans.php",
+      "admin/reports.php",
+      "admin/reviews.php",
+      "admin/schedule_meeting.php",
+      "admin/settings.php",
+      "admin/student_reports.php",
+      "admin/students.php",
+      "student/achievements.php",
+      "student/dashboard.php",
+      "student/exam_analyses.php",
+      "student/exam_result.php",
+      "student/exams.php",
+      "student/guide.php",
+      "student/internal_exam_analysis.php",
+      "student/meetings.php",
+      "student/messages.php",
+      "student/mock_exam.php",
+      "student/online_sessions.php",
+      "student/plan.php",
+      "student/profile.php",
+      "student/progress.php",
+      "student/ranks.php",
+      "student/reports.php",
+      "student/reviews.php"
+    ],
+    "includes/log.php": [
+      "admin/advisors.php",
+      "admin/chat_users.php",
+      "admin/logs.php",
+      "admin/online_sessions.php",
+      "admin/settings.php",
+      "admin/student_action.php",
+      "admin/student_report_pdf.php",
+      "api/achievements.php",
+      "api/messages.php",
+      "api/mood.php",
+      "api/profile.php",
+      "api/tasks.php",
+      "auth/login.php",
+      "auth/logout.php",
+      "auth/register.php"
+    ],
+    "includes/meetings.php": [
+      "admin/dashboard.php",
+      "admin/schedule_meeting.php",
+      "student/dashboard.php",
+      "student/meetings.php"
+    ],
+    "includes/online_sessions.php": [
+      "admin/dashboard.php",
+      "admin/online_sessions.php",
+      "api/online_p2p.php",
+      "api/online_room.php",
+      "online_room.php",
+      "student/dashboard.php",
+      "student/meetings.php",
+      "student/online_sessions.php",
+      "test_online.php",
+      "test_simple_room.php"
+    ],
+    "admin/_section_tpl.php": [
+      "admin/exam_builder.php"
+    ],
+    "includes/result_view.php": [
+      "admin/exam_results.php",
+      "student/exam_result.php"
+    ],
+    "includes/internal_exam_analysis.php": [
+      "admin/internal_exam_reports.php",
+      "student/internal_exam_analysis.php",
+      "student/internal_exam_analysis_pdf.php"
+    ],
+    "includes/chat_view.php": [
+      "admin/messages.php",
+      "student/messages.php"
+    ],
+    "includes/mock_exam.php": [
+      "admin/mock_exam_reports.php",
+      "includes/internal_exam_analysis.php",
+      "student/mock_exam.php",
+      "student/mock_exam_pdf.php"
+    ],
+    "includes/review_scheduler.php": [
+      "admin/reviews.php",
+      "api/notifications.php",
+      "api/reviews.php",
+      "api/tasks.php",
+      "student/dashboard.php",
+      "student/reviews.php"
+    ],
+    "403.php": [
+      "admin/reviews.php",
+      "admin/student_report_pdf.php",
+      "admin/student_reports.php",
+      "includes/auth.php",
+      "includes/auth.php",
+      "includes/auth.php"
+    ],
+    "includes/reporting.php": [
+      "admin/student_report_pdf.php",
+      "admin/student_reports.php",
+      "api/reports.php",
+      "api/tasks.php",
+      "includes/panel_layout.php",
+      "student/dashboard.php",
+      "student/reports.php"
+    ],
+    "includes/helpers.php": [
+      "admin/student_report_pdf.php",
+      "api/online_p2p.php",
+      "api/online_room.php",
+      "includes/auth.php",
+      "includes/layout.php",
+      "includes/log.php",
+      "includes/mock_exam.php",
+      "includes/models.php",
+      "includes/online_sessions.php",
+      "includes/sms.php",
+      "install.php",
+      "online_room.php",
+      "student/exam_pdf.php",
+      "student/exam_solution_pdf.php",
+      "test_online.php",
+      "test_simple_room.php"
+    ],
+    "includes/icons.php": [
+      "admin/student_report_pdf.php",
+      "includes/layout.php",
+      "online_room.php",
+      "student/internal_exam_analysis_pdf.php",
+      "student/mock_exam_pdf.php",
+      "test_simple_room.php"
+    ],
+    "includes/web_push.php": [
+      "api/push_subscription.php",
+      "includes/auth.php"
+    ],
+    "config/config.php": [
+      "includes/auth.php",
+      "includes/db.php",
+      "includes/helpers.php",
+      "includes/sms.php",
+      "includes/web_push.php",
+      "install.php",
+      "manifest.php"
+    ],
+    "includes/db.php": [
+      "includes/auth.php",
+      "includes/log.php",
+      "includes/models.php",
+      "includes/sms.php",
+      "includes/web_push.php"
+    ],
+    "includes/sms.php": [
+      "includes/meetings.php"
+    ],
+    "includes/planner_settings.php": [
+      "includes/models.php",
+      "includes/sms.php"
+    ],
+    "includes/chapter_data.php": [
+      "includes/models.php"
+    ],
+    "student/_modals.php": [
+      "student/dashboard.php",
+      "student/plan.php"
+    ],
+    "admin/student_report_pdf.php": [
+      "student/student_report_pdf.php"
+    ]
+  },
+  "entryPoints": [
+    "403.php",
+    "404.php",
+    "Madar updater – local-update.php",
+    "about.php",
+    "admin/achievements.php",
+    "admin/advisors.php",
+    "admin/chat_users.php",
+    "admin/dashboard.php",
+    "admin/exam_builder.php",
+    "admin/exam_results.php",
+    "admin/exams.php",
+    "admin/guide.php",
+    "admin/internal_exam_reports.php",
+    "admin/logs.php",
+    "admin/messages.php",
+    "admin/mock_exam_reports.php",
+    "admin/online_sessions.php",
+    "admin/plan_builder.php",
+    "admin/plans.php",
+    "admin/reports.php",
+    "admin/reviews.php",
+    "admin/schedule_meeting.php",
+    "admin/settings.php",
+    "admin/student_action.php",
+    "admin/student_report_pdf.php",
+    "admin/student_reports.php",
+    "admin/students.php",
+    "api/achievement_recipients.php",
+    "api/achievements.php",
+    "api/chapters.php",
+    "api/check_status.php",
+    "api/exam_builder.php",
+    "api/exam_file.php",
+    "api/exam_take.php",
+    "api/live.php",
+    "api/messages.php",
+    "api/mood.php",
+    "api/notifications.php",
+    "api/online_p2p.php",
+    "api/online_room.php",
+    "api/profile.php",
+    "api/push_subscription.php",
+    "api/reports.php",
+    "api/reviews.php",
+    "api/tasks.php",
+    "auth/login.php",
+    "auth/logout.php",
+    "auth/pending.php",
+    "auth/register.php",
+    "config/config.php",
+    "contact.php",
+    "includes/auth.php",
+    "includes/chapter_data.php",
+    "includes/chat_view.php",
+    "includes/db.php",
+    "includes/helpers.php",
+    "includes/icons.php",
+    "includes/internal_exam_analysis.php",
+    "includes/layout.php",
+    "includes/log.php",
+    "includes/meetings.php",
+    "includes/mock_exam.php",
+    "includes/models.php",
+    "includes/online_sessions.php",
+    "includes/panel_layout.php",
+    "includes/planner_settings.php",
+    "includes/reporting.php",
+    "includes/result_view.php",
+    "includes/review_scheduler.php",
+    "includes/room_error.php",
+    "includes/sms.php",
+    "includes/web_push.php",
+    "index.php",
+    "install.php",
+    "manifest.php",
+    "offline.php",
+    "online_room.php",
+    "privacy.php",
+    "pwa_help.php",
+    "scripts/generate_vapid_keys.php",
+    "services.php",
+    "sitemap.php",
+    "student/achievements.php",
+    "student/dashboard.php",
+    "student/exam.php",
+    "student/exam_analyses.php",
+    "student/exam_pdf.php",
+    "student/exam_result.php",
+    "student/exam_solution_pdf.php",
+    "student/exams.php",
+    "student/guide.php",
+    "student/internal_exam_analysis.php",
+    "student/internal_exam_analysis_pdf.php",
+    "student/meetings.php",
+    "student/messages.php",
+    "student/mock_exam.php",
+    "student/mock_exam_pdf.php",
+    "student/online_sessions.php",
+    "student/plan.php",
+    "student/plan_pdf.php",
+    "student/profile.php",
+    "student/progress.php",
+    "student/ranks.php",
+    "student/reports.php",
+    "student/reviews.php",
+    "student/student_report_pdf.php",
+    "terms.php",
+    "test_online.php",
+    "test_simple_room.php"
+  ],
+  "dynamicIncludes": {},
+  "unparsed": [],
+  "generatedAt": "2026-12-19T07:58:39.328Z"
+}
