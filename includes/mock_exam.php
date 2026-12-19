@@ -295,9 +295,7 @@ function mock_report_save(int $studentId, array $in): int {
       'total_questions'=>mock_int($in['total_questions'] ?? null,0,10000),
       'target_score'=>mock_num($in['target_score'] ?? null,0,20000),
     ];
-    $analysis = ((int)($student['advisor_id'] ?? 0) && function_exists('advisor_feature_enabled') && !advisor_feature_enabled((int)$student['advisor_id'], 'mock_analysis_enabled'))
-      ? ['overall'=>0,'overall_label'=>'غیرفعال','summary'=>'تحلیل هوشمند آزمون آزمایشی توسط مشاور غیرفعال شده است.','scores'=>[],'alerts'=>[],'recommendations'=>[],'action_plan'=>[]]
-      : mock_build_analysis($report, $subjects, $behavior, $issues);
+    $analysis = mock_build_analysis($report, $subjects, $behavior, $issues);
     $id = (int)($in['id'] ?? 0);
     $provider = in_array(($in['provider'] ?? ''), MOCK_PROVIDERS, true) ? (string)$in['provider'] : 'سایر';
     $date = mock_txt($in['exam_date'] ?? '',20) ?: date('Y-m-d');

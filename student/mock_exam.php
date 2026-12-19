@@ -11,7 +11,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   catch(Throwable $e){ flash('error', APP_ENV==='development'?$e->getMessage():'خطا در ثبت گزارش آزمون'); }
 }
 $reports=mock_reports_for_student((int)$u['id']);
-$r=$editing; $subj=$r['subjects']??[]; $beh=$r['behavior']??[]; $an=$r['analysis']??null; $issues=$r['issues']??[];
+$r=$editing; $subj=$r['subjects']??[]; $beh=$r['behavior']??[]; $issues=$r['issues']??[];
 panel_start('تحلیل آزمون آزمایشی/کنکور','ثبت و تحلیل آزمون‌های بیرونی', 'student','exam_analyses',['mock_exam.css']);
 ?>
 <div class="mock-hero panel">
@@ -26,43 +26,6 @@ panel_start('تحلیل آزمون آزمایشی/کنکور','ثبت و تحل�
   </div>
 </div>
 
-<?php if($an): ?>
-<div class="mock-analysis panel">
-  <div class="ma-head">
-    <div class="ma-score"><?= fa_num($an['overall']) ?>٪</div>
-    <div class="ma-head-info">
-      <b>تحلیل هوشمند مَدار <span class="badge badge-gold">بتا</span></b>
-      <span><?= e($an['overall_label']) ?></span>
-    </div>
-  </div>
-  <p><?= e($an['summary'] ?? '') ?></p>
-  <?php if(!empty($an['alerts'])): ?>
-  <div class="ma-alerts">
-    <?php foreach($an['alerts'] as $al): ?>
-    <div class="ia <?= e($al['level']) ?>">
-      <b><?= e($al['title']) ?></b>
-      <span><?= e($al['text']) ?></span>
-    </div>
-    <?php endforeach; ?>
-  </div>
-  <?php endif; ?>
-  <div class="ma-grid">
-    <?php foreach(['result'=>'نتیجه','accuracy'=>'دقت','target'=>'هدف','risk'=>'ریسک'] as $k=>$lbl): ?>
-    <div><span><?= e($lbl) ?></span><b><?= fa_num($an['scores'][$k]??0) ?>٪</b></div>
-    <?php endforeach; ?>
-  </div>
-  <div class="ma-recs"><b>پیشنهادهای عملی</b>
-    <ul>
-      <?php foreach(($an['recommendations']??[]) as $rec): ?><li><?= e($rec) ?></li><?php endforeach; ?>
-    </ul>
-  </div>
-  <div class="ma-recs" style="background:rgba(203,172,128,.08);border-color:rgba(203,172,128,.20)"><b>نقشه اقدام</b>
-    <ul>
-      <?php foreach(($an['action_plan']??[]) as $rec): ?><li><?= e($rec) ?></li><?php endforeach; ?>
-    </ul>
-  </div>
-</div>
-<?php endif; ?>
 
 <form method="post" class="panel mock-form" id="mockForm">
   <?= csrf_field() ?><?php if($r): ?><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><?php endif; ?>
@@ -181,7 +144,7 @@ panel_start('تحلیل آزمون آزمایشی/کنکور','ثبت و تحل�
   <div class="mock-issues-box">
     <div style="flex:1;min-width:220px">
       <b>برای تحلیل دقیق، سوال‌هایی که غلط زدی یا نزدی را ثبت کن.</b>
-      <span>علت هر سوال باعث می‌شود تحلیل هوشمند مَدار بفهمد مشکل اصلی تو مفهوم، زمان، بی‌دقتی یا استراتژی بوده.</span>
+      <span>علت هر سوال مشکل اصلی تو را مشخص می‌کند: مفهوم، زمان، بی‌دقتی یا استراتژی.</span>
     </div>
     <button type="button" class="btn btn-gold" id="openIssueModal" style="min-height:46px"><?= icon('plus',16) ?> ثبت علت سوال‌ها</button>
   </div>

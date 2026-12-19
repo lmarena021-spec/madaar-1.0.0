@@ -30,8 +30,6 @@ $formDisabled = $isLocked || !$canSubmitNow;
 $snap = $report['snapshot'] ?? [];
 $adv = $report['advanced'] ?? [];
 $snap += ['progress_percent'=>0,'full'=>0,'partial'=>0,'missed'=>0,'study_hours'=>0,'tests_done'=>0,'target_tests'=>0,'extra_tests'=>0,'by_subject'=>[]];
-$showInsight = advisor_feature_enabled((int)($u['advisor_id'] ?? 0), 'insight_enabled');
-$analysis = $showInsight ? report_build_analysis((int)$u['id'], $type, $start, $end, $snap, $adv) : null;
 $prevDate = $type==='monthly' ? date('Y-m-d', strtotime($start.' -1 month')) : ($type==='weekly' ? date('Y-m-d', strtotime($start.' -7 day')) : date('Y-m-d', strtotime($start.' -1 day')));
 $nextDate = $type==='monthly' ? date('Y-m-d', strtotime($start.' +1 month')) : ($type==='weekly' ? date('Y-m-d', strtotime($start.' +7 day')) : date('Y-m-d', strtotime($start.' +1 day')));
 $pending = report_pending_items((int)$u['id']);
@@ -46,11 +44,11 @@ panel_start('گزارش‌دهی پیشرفته', report_type_label($type).' · 
 <div class="between wrap gap-3 mb-6" style="background:var(--surface-1); padding:16px 24px; border-radius:var(--r-md); border:1px solid var(--border);">
   <div class="flex items-center gap-3">
     <?= icon('chart', 20, 'text-gold') ?>
-    <b style="font-size: 1.05rem; color: var(--text);">خروجی چاپی عملکرد و تحلیل هوشمند مَدار:</b>
+    <b style="font-size: 1.05rem; color: var(--text);">خروجی چاپی عملکرد:</b>
   </div>
   <div class="flex items-center gap-3 wrap">
     <a href="<?= url('admin/student_report_pdf.php?student=' . $u['id'] . '&type=' . $type) ?>" target="_blank" class="btn btn-gold flex items-center gap-2 shadow-lg" style="font-weight: 900;">
-      <?= icon('pie', 18) ?> <span>دریافت PDF گزارش پیشرفته و تحلیل مَدار</span>
+      <?= icon('pie', 18) ?> <span>دریافت PDF گزارش پیشرفته</span>
     </a>
   </div>
 </div>
@@ -79,45 +77,6 @@ panel_start('گزارش‌دهی پیشرفته', report_type_label($type).' · 
 </div>
 
 
-<?php if($showInsight && $analysis): ?>
-<div class="panel insight-closed mb-4">
-  <div><b><?= icon('sparkles',18) ?> تحلیل هوشمند مَدار <span class="beta-pill">بتا</span></b><span>خلاصه و پیشنهادهای دقیق این بازه آماده است.</span></div>
-  <button class="btn btn-gold btn-sm" type="button" data-modal="insightModal">مشاهده تحلیل</button>
-</div>
-<div class="modal-backdrop" id="insightModal">
-  <div class="modal insight-modal">
-    <div class="modal-head"><h3><?= icon('sparkles',20) ?> تحلیل هوشمند مَدار <span class="beta-pill">بتا</span></h3><button class="modal-close" data-close><?= icon('close',18) ?></button></div>
-    <div class="insight-score-head" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;background:var(--surface-2);border:1px solid var(--border-soft);padding:18px 24px;border-radius:var(--r-lg);margin-bottom:20px">
-      <div style="display:flex;align-items:center;gap:16px">
-        <div style="background:var(--gold-glass);color:var(--gold);width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:900;box-shadow:0 0 16px rgba(217,178,95,0.2)">
-          <?= fa_num($analysis['overall']) ?>٪
-        </div>
-        <div style="text-align:r">
-          <div style="font-size:.78rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-weight:700">شاخص بازدهی و کیفیت مطالعاتی</div>
-          <div style="font-size:1.1rem;font-weight:900;color:var(--text-1);margin-top:2px">نمره ارزیابی کلی سیستم</div>
-        </div>
-      </div>
-      
-      <div style="text-align:l">
-        <div style="font-size:.78rem;color:var(--text-3)">ارزیابی وضعیت برنامه:</div>
-        <span class="badge badge-gold" style="font-size:1rem;padding:6px 16px;font-weight:800;margin-top:4px;display:inline-block">
-          <?= e($analysis['overall_label']) ?>
-        </span>
-      </div>
-    </div>
-    <p class="insight-summary"><?= e($analysis['summary']) ?></p>
-    <div class="insight-grid">
-      <?php foreach(['execution'=>'اجرای برنامه','consistency'=>'ثبات','tests'=>'تست‌زنی','study_quality'=>'کیفیت مطالعه','recovery'=>'خواب و انرژی','subject_balance'=>'تعادل درس‌ها','distraction_control'=>'کنترل حاشیه'] as $k=>$lbl): $v=(int)($analysis['scores'][$k]??0); ?>
-      <div class="insight-metric"><span><?= e($lbl) ?></span><b><?= fa_num($v) ?>٪</b><div class="progress"><span style="width:<?= min(100,$v) ?>%"></span></div></div>
-      <?php endforeach; ?>
-    </div>
-    <?php if($analysis['alerts']): ?><div class="insight-alerts"><?php foreach($analysis['alerts'] as $al): ?><div class="ia <?= e($al['level']) ?>"><b><?= e($al['title']) ?></b><span><?= e($al['text']) ?></span></div><?php endforeach; ?></div><?php endif; ?>
-    <div class="insight-recs"><b>پیشنهادهای عملی</b><ul><?php foreach($analysis['recommendations'] as $rec): ?><li><?= e($rec) ?></li><?php endforeach; ?></ul></div>
-    <?php if(!empty($analysis['action_plan'])): ?><div class="insight-recs action"><b>نقشه اقدام کوتاه</b><ul><?php foreach($analysis['action_plan'] as $rec): ?><li><?= e($rec) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
-    <?php if(!empty($analysis['method_notes'])): ?><div class="insight-method"><b><?= icon('book',16) ?> پشتوانه تحلیلی</b><?php foreach($analysis['method_notes'] as $note): ?><span><?= e($note) ?></span><?php endforeach; ?></div><?php endif; ?>
-  </div>
-</div>
-<?php endif; ?>
 
 <div class="stat-cards mb-4">
   <div class="panel stat"><span class="icon-tile sage">✓</span><div><div class="v"><?= fa_num($snap['full']) ?></div><div class="k">کامل</div></div></div>

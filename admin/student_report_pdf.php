@@ -2,7 +2,7 @@
 /**
  * مَدار · Madar Study OS — Professional Guaranteed Advanced Progress Report PDF Export
  * -------------------------------------------------------------------------------------
- * خروجی PDF گزارش پیشرفته تحصیلی و تحلیل هوشمند مَدار (Advanced Report & AI Insight Suite)
+ * خروجی PDF گزارش پیشرفته تحصیلی (Advanced Report)
  * ارائه حجم عظیمی از اطلاعات مستند (روندها، آزمون‌ها، رخدادها و درس‌ها) با چیدمان چندصفحه‌ای بی‌نقص
  */
 require_once __DIR__ . '/../includes/auth.php';
@@ -63,9 +63,8 @@ if (!is_array($a)) $a = [];
 
 $s += ['progress_percent'=>0,'full'=>0,'partial'=>0,'missed'=>0,'study_hours'=>0,'tests_done'=>0,'target_tests'=>0,'extra_tests'=>0,'by_subject'=>[]];
 
-// 2. ساخت تحلیل هوشمند مَدار
-$showInsight = advisor_feature_enabled((int)($student['advisor_id'] ?? 0), 'insight_enabled');
-$analysis = $showInsight ? report_build_analysis($studentId, $type, (string)$r['period_start'], (string)$r['period_end'], $s, $a) : null;
+// 2. ساخت ارزیابی گزارش
+$analysis = report_build_analysis($studentId, $type, (string)$r['period_start'], (string)$r['period_end'], $s, $a);
 if ($analysis) {
     // نسخه چاپی باید خوانا و بدون سرریز باشد؛ مهم‌ترین موارد را نگه می‌داریم.
     $analysis['alerts'] = array_slice($analysis['alerts'] ?? [], 0, 4);
@@ -226,7 +225,7 @@ body {
 .stat-box .v.slate { color: var(--dark); }
 .stat-box .v.gold { color: var(--gold); }
 
-/* تحلیل هوشمند مَدار */
+/* ارزیابی عملکرد */
 .insight-vip-suite {
   background: linear-gradient(140deg, #fffcf5 0%, #fffbc8 100%);
   border: 2px solid var(--gold); border-radius: 20px; padding: 22px 24px;
@@ -497,7 +496,7 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
       </div>
     </div>
 
-    <!-- ================= MADAR AI INSIGHT Suite ================= -->
+    <!-- ================= گزارش پیشرفته ================= -->
     <?php if ($analysis): ?>
     <div class="insight-vip-suite">
       <div class="insight-header">
@@ -505,7 +504,7 @@ window.addEventListener('afterprint', () => document.body.classList.remove('prin
           <div class="insight-score-badge"><?= fa_num($analysis['overall']) ?>٪</div>
           <div>
             <div style="font-size: 11px; color: var(--gold); font-weight: 900;">شاخص بازدهی و کیفیت مطالعاتی</div>
-            <h3 style="font-size: 19px; font-weight: 900; color: var(--dark); margin: 0;">تحلیل هوشمند مَدار (Madar AI Insight) · بتا</h3>
+            <h3 style="font-size: 19px; font-weight: 900; color: var(--dark); margin: 0;">گزارش پیشرفته مَدار</h3>
           </div>
         </div>
         <span class="status-pill"><?= e($analysis['overall_label']) ?></span>
