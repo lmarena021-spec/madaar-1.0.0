@@ -36,6 +36,13 @@ assert(!(await page.evaluate(() => document.documentElement.classList.contains('
 const w1 = await page.evaluate(() => document.querySelector('.app-shell').getBoundingClientRect().width);
 const sb1 = await page.evaluate(() => document.getElementById('sidebar').getBoundingClientRect().width);
 assert(Math.abs(sb1 - 256) < 2, `عرض سایدبار باز = ${Math.round(sb1)} (انتظار 256)`);
+// در حالت باز هم نباید هیچ اسکرول افقی وجود داشته باشد
+const noH0 = await page.evaluate(() => {
+  const s = document.getElementById('sidebar');
+  const n = document.querySelector('.side-nav');
+  return { s: s.scrollWidth - s.clientWidth, n: n.scrollWidth - n.clientWidth };
+});
+assert(noH0.s <= 0 && noH0.n <= 0, `حالت باز بدون اسکرول افقی (sidebar=${noH0.s}, nav=${noH0.n})`);
 await page.screenshot({ path: `${SHOTS}/01_desktop_expanded.png` });
 
 // 2) کلیک دکمه جمع‌وجور
@@ -57,6 +64,15 @@ const badge = await page.evaluate(() => {
 assert(badge && badge.vis, `نشان پیام‌ها در ریل دیده می‌شود (${badge ? `${badge.x},${badge.y}` : 'ندارد'})`);
 const ls = await page.evaluate(() => localStorage.getItem('madaar_side'));
 assert(ls === '1', `localStorage = ${ls}`);
+// هیچ اسکرول افقی نباید وجود داشته باشد (باگ نوار سفید)
+const noH1 = await page.evaluate(() => {
+  const s = document.getElementById('sidebar');
+  const n = document.querySelector('.side-nav');
+  return { s: s.scrollWidth - s.clientWidth, n: n.scrollWidth - n.clientWidth };
+});
+assert(noH1.s <= 0 && noH1.n <= 0, `بدون اسکرول افقی (sidebar=${noH1.s}, nav=${noH1.n})`);
+const sbColor = await page.evaluate(() => getComputedStyle(document.getElementById('sidebar')).scrollbarColor);
+assert(sbColor && sbColor !== 'auto', `رنگ اسکرول‌بار تیره تنظیم شده (${sbColor})`);
 await page.screenshot({ path: `${SHOTS}/02_desktop_collapsed.png` });
 
 // 3) هاور روی لینک → تولتیپ
@@ -68,6 +84,13 @@ const tip = await page.evaluate(() => {
   return { content: cs.content, vis: cs.display !== 'none' && cs.content !== 'none' && cs.content !== 'normal' };
 });
 assert(tip.vis, `تولتیپ ریل فعال است (content=${tip.content})`);
+// حتی با تولتیپ باز هم نباید اسکرول افقی ایجاد شود
+const noH2 = await page.evaluate(() => {
+  const s = document.getElementById('sidebar');
+  const n = document.querySelector('.side-nav');
+  return { s: s.scrollWidth - s.clientWidth, n: n.scrollWidth - n.clientWidth };
+});
+assert(noH2.s <= 0 && noH2.n <= 0, `با تولتیپ باز هم بدون اسکرول افقی (sidebar=${noH2.s}, nav=${noH2.n})`);
 await page.screenshot({ path: `${SHOTS}/03_desktop_tooltip.png` });
 
 // 4) رفرش → حالت پایدار (early script + localStorage)
@@ -91,6 +114,21 @@ const tipOff = await page.evaluate(() => {
   return getComputedStyle(a, '::after').content;
 });
 assert(tipOff === 'none', `تولتیپ در حالت باز خاموش است (content=${tipOff})`);
+
+// 5b) صفحه کوتاه (۶۰۰px) — اسکرول عمودی سایدبار باید تیره و بدون اسکرول افقی باشد
+await page.setViewportSize({ width: 1440, height: 600 });
+await page.click('[data-side-toggle]'); // جمع‌شده
+await page.waitForTimeout(400);
+const shortH = await page.evaluate(() => {
+  const s = document.getElementById('sidebar');
+  return { v: s.scrollHeight - s.clientHeight, h: s.scrollWidth - s.clientWidth };
+});
+assert(shortH.h <= 0, `صفحه کوتاه: بدون اسکرول افقی (h=${shortH.h})`);
+assert(shortH.v > 0, `صفحه کوتاه: اسکرول عمودی فعال است (v=${shortH.v}) — برای سنجش رنگ`);
+await page.screenshot({ path: `${SHOTS}/04_short_rail_scrollbar.png` });
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.click('[data-side-toggle]'); // برگشت به باز
+await page.waitForTimeout(400);
 
 // 6) هیچ خطای JS نباید باشد
 assert(errors.length === 0, errors.length ? `خطاهای JS: ${errors.join(' | ')}` : 'بدون خطای JS در دسکتاپ');

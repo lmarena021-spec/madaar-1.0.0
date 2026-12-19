@@ -233,6 +233,19 @@ html.side-collapsed .sidebar .side-link[data-tip]:hover::after { content:attr(da
   .side-collapse { display:none; }
 }
 
+/* اسکرول‌بار سایدبار: تیره و ظریف (نه سفید سیستمی) */
+.sidebar { scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.16) transparent; }
+.sidebar::-webkit-scrollbar { width:7px; height:7px; }
+.sidebar::-webkit-scrollbar-track { background:transparent; }
+.sidebar::-webkit-scrollbar-thumb { background:rgba(255,255,255,.14); border-radius:999px; border:2px solid transparent; background-clip:content-box; }
+.sidebar::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,.3); background-clip:content-box; }
+
+/* تولتیپ ریل جمع‌شده: در عرض ۸۴px جا می‌ماند تا از سایدبار بیرون نزند (جلوگیری از اسکرول افقی) */
+html.side-collapsed .sidebar .side-link[data-tip]:hover::after {
+  max-width:74px; width:max-content; white-space:normal;
+  font-size:.68rem; line-height:1.5; padding:4px 7px; text-align:center;
+}
+
 @media (min-width:861px) {
   .app-shell { transition:grid-template-columns .25s var(--ease); }
   html.side-collapsed .app-shell { grid-template-columns:84px 1fr; }
@@ -241,7 +254,6 @@ html.side-collapsed .sidebar .side-link[data-tip]:hover::after { content:attr(da
   html.side-collapsed .side-head .brand { flex:none; justify-content:center; }
   html.side-collapsed .side-head .brand > span { display:none; }
   html.side-collapsed .side-head .brand img { width:34px; height:34px; }
-  html.side-collapsed .side-nav { overflow-y:auto; min-height:0; scrollbar-width:thin; }
   html.side-collapsed .side-nav .label { display:none; }
   html.side-collapsed .side-link { justify-content:center; gap:0; padding:11px 6px; }
   html.side-collapsed .side-link > span:not(.badge-count) { display:none; }

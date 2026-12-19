@@ -91,7 +91,8 @@ ul { list-style: none; }
 
 ::selection { background: var(--sage); color: #0c1512; }
 
-/* scrollbar */
+/* scrollbar — رنگ سیستم‌عامل تیره شود (اسکرول‌های پیش‌فرض روشن نمایش داده نشون) */
+html { color-scheme: dark; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 999px; border: 2px solid var(--bg); }
