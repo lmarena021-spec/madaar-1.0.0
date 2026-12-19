@@ -6,7 +6,7 @@ boot_session();
 require_role('advisor','admin');
 $u=current_user();
 $studentId=(int)($_GET['student']??0);
-$type=in_array($_GET['type']??'daily',['daily','weekly','monthly'],true)?$_GET['type']:'daily';
+$type=in_array($_GET['type'] ?? '', ['daily','weekly','monthly'], true) ? $_GET['type'] : 'daily';
 if(!$studentId){
   $students=advisor_students((int)$u['id'],'active');
   panel_start('گزارش حرفه‌ای','انتخاب دانش‌آموز', 'admin','student_reports',['student.css']); ?>

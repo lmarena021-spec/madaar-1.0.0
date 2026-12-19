@@ -12,7 +12,7 @@ report_lock_past_daily_reports((int)$u['id']);
 if (!isset($_GET['type']) && !isset($_GET['date'])) {
     redirect('student/reports.php?type=daily&date=' . date('Y-m-d'));
 }
-$type = in_array($_GET['type'] ?? 'daily', ['daily','weekly','monthly'], true) ? $_GET['type'] : 'daily';
+$type = in_array($_GET['type'] ?? '', ['daily','weekly','monthly'], true) ? $_GET['type'] : 'daily';
 $date = (string)($_GET['date'] ?? ($type === 'weekly' ? week_saturday() : date('Y-m-d')));
 [$start,$end] = report_period($type,$date);
 // همه گزارش‌ها ساعت ۲۴ ددلاین خود قفل می‌شوند: روزانه همان شب، هفتگی پایان جمعه، ماهانه پایان آخرین روز ماه شمسی.

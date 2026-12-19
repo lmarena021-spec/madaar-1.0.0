@@ -17,7 +17,7 @@ $u = current_user();
 
 $reportId = (int)($_GET['report_id'] ?? 0);
 $studentId = (int)($_GET['student'] ?? ($u['role'] === 'student' ? $u['id'] : 0));
-$type = in_array($_GET['type'] ?? 'weekly', ['daily','weekly','monthly'], true) ? $_GET['type'] : 'weekly';
+$type = in_array($_GET['type'] ?? '', ['daily','weekly','monthly'], true) ? $_GET['type'] : 'weekly';
 
 // 1. دریافت داده‌ی گزارش
 if ($reportId) {
