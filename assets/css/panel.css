@@ -22,8 +22,9 @@
 .side-foot { padding-top: 14px; border-top:1px solid var(--border-soft); }
 .side-user { display:flex; align-items:center; gap:11px; padding: 10px 12px; border-radius: var(--r-sm); }
 .side-user .ava { width:38px; height:38px; border-radius:50%; background: var(--grad-sage); display:grid; place-items:center; font-weight:800; color:#0c1512; flex-shrink:0; }
-.side-user .nm { font-weight:700; font-size:.88rem; }
+.side-user .nm { font-weight:700; font-size:.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .side-user .rl { font-size:.74rem; color: var(--text-3); }
+.side-user .su-txt { flex:1; min-width:0; }
 
 /* ---- topbar ---- */
 .topbar {
@@ -205,3 +206,51 @@
    ============================================================ */
 .app-shell{background:radial-gradient(900px 520px at 78% -12%,rgba(203,172,128,.075),transparent 55%),var(--bg)}
 .sidebar{box-shadow:-12px 0 36px rgba(0,0,0,.14);scrollbar-width:thin}.sidebar .brand{border-bottom:1px solid var(--border-soft);margin-bottom:8px}.side-nav .label{margin-top:8px}.side-link svg{opacity:.9;flex-shrink:0}.side-link.active{box-shadow:inset 0 0 0 1px rgba(107,136,114,.16)}.side-foot{margin-top:12px}.content{display:flex;flex-direction:column;gap:18px}.content>.panel:first-child,.content>.between:first-child{margin-top:0}.student-grid,.exam-grid{gap:18px}.student-card,.exam-card{min-height:0}.sc-actions,.flex.gap-2.mt-4{row-gap:8px}.panel .panel{box-shadow:none}@media(min-width:861px){.app-main{display:flex;flex-direction:column}.content{flex:1}.sidebar{width:256px}.topbar{padding-inline:28px}}@media(max-width:860px){.sidebar{padding-bottom:90px}.side-link{min-height:46px}.content{gap:14px}.bottom-nav{box-shadow:0 -12px 30px rgba(0,0,0,.28)}.bn-item{min-width:0}.bn-item .bn-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+
+/* ============================================================
+   Sidebar redesign — سربرگ با دکمه جمع‌وجور + ریل آیکونی دسکتاپ
+   ============================================================ */
+.side-head {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:0 4px 14px; margin-bottom:6px; border-bottom:1px solid var(--border-soft);
+}
+.side-head .brand { padding:0; border-bottom:none; margin:0; flex:1; min-width:0; }
+.side-collapse {
+  flex:none; width:32px; height:32px; border-radius:10px;
+  border:1px solid var(--border-soft); background:var(--surface-2); color:var(--text-3);
+  display:grid; place-items:center; cursor:pointer; transition:.2s var(--ease);
+}
+.side-collapse:hover { background:var(--surface-3); color:var(--text); border-color:var(--border); }
+.side-collapse svg { display:block; transition:transform .25s var(--ease); }
+html.side-collapsed .side-collapse svg { transform:scaleX(-1); }
+
+/* راهنمای شناور فقط وقتی برچسب‌ها پنهان‌اند (ریل جمع‌شده) */
+.sidebar .side-link[data-tip]:hover::after { content:none; }
+html.side-collapsed .sidebar .side-link[data-tip]:hover::after { content:attr(data-tip); }
+
+/* دکمه جمع‌وجور فقط دسکتاپ — موبایل دکمه منوی توپ‌بار را دارد */
+@media (max-width:860px) {
+  .side-collapse { display:none; }
+}
+
+@media (min-width:861px) {
+  .app-shell { transition:grid-template-columns .25s var(--ease); }
+  html.side-collapsed .app-shell { grid-template-columns:84px 1fr; }
+  html.side-collapsed .sidebar { width:auto; padding:18px 8px; }
+  html.side-collapsed .side-head { flex-direction:column; gap:10px; padding:0 0 12px; }
+  html.side-collapsed .side-head .brand { flex:none; justify-content:center; }
+  html.side-collapsed .side-head .brand > span { display:none; }
+  html.side-collapsed .side-head .brand img { width:34px; height:34px; }
+  html.side-collapsed .side-nav { overflow-y:auto; min-height:0; scrollbar-width:thin; }
+  html.side-collapsed .side-nav .label { display:none; }
+  html.side-collapsed .side-link { justify-content:center; gap:0; padding:11px 6px; }
+  html.side-collapsed .side-link > span:not(.badge-count) { display:none; }
+  html.side-collapsed .side-link .badge-count {
+    position:absolute; top:4px; left:6px; margin:0;
+    font-size:.58rem; padding:0 4px; min-width:16px; text-align:center;
+  }
+  html.side-collapsed .side-link.active::before { right:-8px; }
+  html.side-collapsed .side-foot { padding-top:10px; }
+  html.side-collapsed .side-user { justify-content:center; padding:8px 4px; gap:0; }
+  html.side-collapsed .side-user .su-txt { display:none; }
+}

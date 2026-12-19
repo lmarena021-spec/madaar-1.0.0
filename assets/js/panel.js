@@ -9,6 +9,21 @@
   document.querySelector('[data-side-close]')?.addEventListener('click', close);
   ov?.addEventListener('click', close);
 
+  // جمع‌وجور کردن نوار کناری (دسکتاپ) — حالت بین صفحات در localStorage حفظ می‌شود
+  const sideToggle = document.querySelector('[data-side-toggle]');
+  if (sideToggle) {
+    const syncSideTip = (collapsed) => {
+      sideToggle.dataset.tip = collapsed ? 'باز کردن منو' : 'جمع کردن منو';
+      sideToggle.setAttribute('aria-expanded', String(!collapsed));
+    };
+    syncSideTip(document.documentElement.classList.contains('side-collapsed'));
+    sideToggle.addEventListener('click', () => {
+      const collapsed = document.documentElement.classList.toggle('side-collapsed');
+      syncSideTip(collapsed);
+      try { localStorage.setItem('madaar_side', collapsed ? '1' : '0'); } catch (_) {}
+    });
+  }
+
   // bars animate
   document.querySelectorAll('.bar[data-h]').forEach(b => {
     requestAnimationFrame(() => setTimeout(() => { b.style.height = b.dataset.h + '%'; }, 100));
