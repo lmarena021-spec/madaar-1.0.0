@@ -1,2 +1,7 @@
 node_modules/
 *.log
+local-update.json
+_backup/
+.madaar-state-*
+.madaar-update-*
+.madaar-progress-*
