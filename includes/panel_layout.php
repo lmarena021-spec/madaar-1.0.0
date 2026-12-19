@@ -74,34 +74,38 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
     // ذخیره برای ساخت نوار پایین موبایل در panel_end
     $GLOBALS['_panel_ctx'] = ['items'=>$items, 'active'=>$active, 'role'=>$role, 'msg'=>$msgCount];
     ?>
+<script>try{if(localStorage.getItem('madaar_side')==='1')document.documentElement.classList.add('side-collapsed')}catch(e){}</script>
 <div class="app-shell">
   <div class="sidebar-overlay" data-side-close></div>
   <aside class="sidebar" id="sidebar">
-    <?= brand_block() ?>
+    <div class="side-head">
+      <?= brand_block() ?>
+      <button type="button" class="side-collapse" data-side-toggle data-tip="جمع کردن منو" aria-label="تغییر حالت منو" aria-expanded="true" aria-controls="sidebar"><?= icon('chevron-right', 18) ?></button>
+    </div>
     <nav class="side-nav">
       <span class="label">منو اصلی</span>
       <?php foreach ($items['main'] as [$key,$label,$ic,$href]):
         $cnt = $key==='messages' ? $msgCount : 0; ?>
-      <a href="<?= url($href) ?>" class="side-link <?= $active===$key?'active':'' ?>">
+      <a href="<?= url($href) ?>" class="side-link <?= $active===$key?'active':'' ?>" data-tip="<?= e($label) ?>">
         <?= icon($ic,20) ?> <span><?= e($label) ?></span>
         <?php if ($cnt>0): ?><span class="badge-count"><?= fa_num($cnt) ?></span><?php endif; ?>
       </a>
       <?php endforeach; ?>
       <span class="label">حساب</span>
       <?php foreach ($items['other'] as [$key,$label,$ic,$href]): ?>
-      <a href="<?= url($href) ?>" class="side-link <?= $active===$key?'active':'' ?>"><?= icon($ic,20) ?> <span><?= e($label) ?></span></a>
+      <a href="<?= url($href) ?>" class="side-link <?= $active===$key?'active':'' ?>" data-tip="<?= e($label) ?>"><?= icon($ic,20) ?> <span><?= e($label) ?></span></a>
       <?php endforeach; ?>
     </nav>
     <div class="side-foot">
       <div class="side-user">
         <span class="ava"><?= e(avatar_letters($u['full_name'])) ?></span>
-        <div style="flex:1;min-width:0">
-          <div class="nm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><?= e($u['full_name']) ?></div>
+        <div class="su-txt">
+          <div class="nm"><?= e($u['full_name']) ?></div>
           <div class="rl"><?= $role==='admin' ? 'مشاور' : (e($u['field'] ?? 'دانش‌آموز')) ?></div>
         </div>
       </div>
-      <a href="<?= url('pwa_help.php') ?>" class="side-link" style="margin-top:6px;font-size:.82rem;color:var(--text-3)"><?= icon('phone',18) ?> <span>نصب وب‌اپ</span></a>
-      <a href="<?= url('auth/logout.php') ?>" class="side-link" style="margin-top:6px;color:var(--danger)"><?= icon('logout',20) ?> <span>خروج</span></a>
+      <a href="<?= url('pwa_help.php') ?>" class="side-link" data-tip="نصب وب‌اپ" style="margin-top:6px;font-size:.82rem;color:var(--text-3)"><?= icon('phone',18) ?> <span>نصب وب‌اپ</span></a>
+      <a href="<?= url('auth/logout.php') ?>" class="side-link" data-tip="خروج از حساب" style="margin-top:6px;color:var(--danger)"><?= icon('logout',20) ?> <span>خروج</span></a>
     </div>
   </aside>
 
