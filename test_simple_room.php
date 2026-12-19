@@ -53,7 +53,7 @@ else $errors[] = 'تابع url() موجود نیست';
 
 // ۶. asset() function
 if (function_exists('asset')) $ok[] = 'تابع asset() موجود';
-else $errors[] = 'تابع asset() موجود نیست'
+else $errors[] = 'تابع asset() موجود نیست';
 
 // ۷. Schema
 try {
