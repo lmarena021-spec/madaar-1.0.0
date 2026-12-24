@@ -57,6 +57,8 @@ const tipT = await page.evaluate(() => {
 assert(tipT.content.includes('جمع کردن منو'), `محتوای تولتیپ دکمه (content=${tipT.content})`);
 assert(tipT.overflow !== 'hidden', `overflow سایدبار="${tipT.overflow}" — تولتیپ بریده نمی‌شود`);
 assert(tipT.docW <= tipT.vw, `بدون اسکرول افقی با تولتیپ باز (${tipT.docW} <= ${tipT.vw})`);
+const sbZ = await page.evaluate(() => parseInt(getComputedStyle(document.getElementById('sidebar')).zIndex, 10));
+assert(sbZ >= 50, `z-index سایدبار=${sbZ} ≥ ۵۰ — تولتیپ روی توپ‌بار می‌نشیند نه زیر آن`);
 await page.screenshot({ path: `${SHOTS}/08_toggle_tooltip.png` });
 await page.mouse.move(720, 500);
 
@@ -184,6 +186,19 @@ const toggleHidden = await mp.evaluate(() => getComputedStyle(document.querySele
 assert(toggleHidden, 'دکمه جمع‌وجور در موبایل پنهان است');
 const bn = await mp.evaluate(() => getComputedStyle(document.querySelector('.bottom-nav')).display);
 assert(bn === 'flex', 'نوار پایین موبایل نمایان است');
+const bnA = await mp.evaluate(() => {
+  const a = document.querySelector('.bn-item.active');
+  if (!a) return null;
+  const ico = a.querySelector('.bn-ico');
+  return {
+    lbl: (a.querySelector('.bn-lbl') || {}).textContent || '',
+    ind: getComputedStyle(a, '::before').content,
+    bg: getComputedStyle(ico).backgroundImage.includes('gradient'),
+  };
+});
+assert(!!bnA, `آیتم فعال نوار پایین وجود دارد (${bnA ? bnA.lbl : '-'})`);
+assert(!!bnA && bnA.ind !== 'none', `نشانگر بالای آیتم فعال (content=${bnA ? bnA.ind : '-'})`);
+assert(!!bnA && bnA.bg, 'پس‌زمینه آیتم فعال گرادیون است');
 await mp.screenshot({ path: `${SHOTS}/06_mobile_closed.png` });
 
 // باز کردن منوی موبایل

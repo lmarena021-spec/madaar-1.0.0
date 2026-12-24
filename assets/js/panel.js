@@ -17,10 +17,23 @@
       sideToggle.setAttribute('aria-expanded', String(!collapsed));
     };
     syncSideTip(document.documentElement.classList.contains('side-collapsed'));
+    // محتوا ۴۲۰ms بعد جا به جا می‌شود تا انیمیشن سایدبار (زیرمجموعه سبک) کاملاً روان بماند
+    // و بازچینی سنگین صفحه وسط انیمیشن نایستد.
+    let sideNarrowTimer = null;
+    let sideAnimTimer = null;
     sideToggle.addEventListener('click', () => {
       const collapsed = document.documentElement.classList.toggle('side-collapsed');
       syncSideTip(collapsed);
       try { localStorage.setItem('madaar_side', collapsed ? '1' : '0'); } catch (_) {}
+      // حین انیمیشن عرض: سایه سنگین با سایه ارزان جایگزین می‌شود (رَستر هر فریم ارزان)
+      sb?.classList.add('is-animating');
+      clearTimeout(sideAnimTimer);
+      sideAnimTimer = setTimeout(() => sb?.classList.remove('is-animating'), 480);
+      // محتوا بعد از پایان انیمیشن جا به جا می‌شود
+      clearTimeout(sideNarrowTimer);
+      sideNarrowTimer = setTimeout(() => {
+        document.documentElement.classList.toggle('side-narrow', collapsed);
+      }, 420);
     });
   }
 

@@ -72,7 +72,7 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
     // ذخیره برای ساخت نوار پایین موبایل در panel_end
     $GLOBALS['_panel_ctx'] = ['items'=>$items, 'active'=>$active, 'role'=>$role, 'msg'=>$msgCount];
     ?>
-<script>try{if(localStorage.getItem('madaar_side')==='1')document.documentElement.classList.add('side-collapsed')}catch(e){}</script>
+<script>try{if(localStorage.getItem('madaar_side')==='1'){document.documentElement.classList.add('side-collapsed');document.documentElement.classList.add('side-narrow')}}catch(e){}</script>
 <div class="app-shell">
   <div class="sidebar-overlay" data-side-close></div>
   <aside class="sidebar" id="sidebar">

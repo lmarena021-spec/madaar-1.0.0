@@ -77,7 +77,7 @@ const html = `<!DOCTYPE html>
   <link rel="stylesheet" href="file://${ROOT}/assets/css/panel.css">
 </head>
 <body>
-<script>try{if(localStorage.getItem('madaar_side')==='1')document.documentElement.classList.add('side-collapsed')}catch(e){}</script>
+<script>try{if(localStorage.getItem('madaar_side')==='1'){document.documentElement.classList.add('side-collapsed');document.documentElement.classList.add('side-narrow')}}catch(e){}</script>
 <div class="app-shell">
   <div class="sidebar-overlay" data-side-close></div>
   <aside class="sidebar" id="sidebar">
