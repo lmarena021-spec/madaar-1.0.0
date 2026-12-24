@@ -132,7 +132,7 @@
     await loadNotifications(true);
   });
 
-  // Global live heartbeat — every 2 seconds, paused while tab is hidden.
+  // Global live heartbeat — every 8 seconds, paused while tab is hidden.
   let liveBusy = false;
   let liveTimer = null;
   async function liveTick() {
@@ -148,7 +148,7 @@
   function startLive() {
     clearInterval(liveTimer);
     liveTick();
-    liveTimer = setInterval(liveTick, 2000);
+    liveTimer = setInterval(liveTick, 8000);
   }
   startLive();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) liveTick(); });

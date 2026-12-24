@@ -49,7 +49,11 @@
   /* ---------- Sticky nav ---------- */
   const nav = document.querySelector('.site-nav');
   if (nav) {
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+    let navScrolled = false;
+    const onScroll = () => {
+      const s = window.scrollY > 20;
+      if (s !== navScrolled) { navScrolled = s; nav.classList.toggle('scrolled', s); }
+    };
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
   }
   const navToggle = document.querySelector('.nav-toggle');
@@ -216,8 +220,11 @@
   // Polling — هر ۲ ثانیه اعلان‌های جدید رو چک کن و Push بزن
   let lastPollId = parseInt(localStorage.getItem('madar_last_poll_id') || '0');
 
+  let notifBusy = false;
   async function pollNotifications() {
+    if (notifBusy || document.hidden) return;
     if (!canNotify() || Notification.permission !== 'granted' || !window.NOTIF_URL) return;
+    notifBusy = true;
     try {
       const r = await fetch(window.NOTIF_URL);
       const d = await r.json();
@@ -239,12 +246,13 @@
       document.querySelectorAll('#notifBtn .dot').forEach(d => d.style.display = unread > 0 ? '' : 'none');
       if (unread === 0) document.querySelectorAll('#notifBtn .dot').forEach(d => d.remove());
     } catch (_) {}
+    finally { notifBusy = false; }
   }
 
-  // اجرای اولیه با تأخیر ۳ ثانیه + بعد هر ۶۰ ثانیه
+  // اجرای اولیه بعد از ۲ ثانیه + بعد هر ۱۵ ثانیه (متوقف هنگام مخفی بودن تب)
   window.addEventListener('load', () => {
     setTimeout(pollNotifications, 2000);
-    setInterval(pollNotifications, 2000);
+    setInterval(pollNotifications, 15000);
   });
 
   // وقتی صفحه دوباره visible می‌شه (مثلاً برگشت از اپ دیگه)

@@ -11,8 +11,7 @@
     radial-gradient(820px 520px at 92% -8%, rgba(163,197,110,.12), transparent 58%),
     radial-gradient(700px 460px at 4% 108%, rgba(215,255,143,.055), transparent 62%),
     var(--bg);
-  transition: grid-template-columns .48s var(--sb-ease);
-  will-change: grid-template-columns;
+  transition: grid-template-columns .36s var(--sb-ease);
 }
 .app-main { min-width:0; overflow-x:hidden; }
 
@@ -32,14 +31,12 @@
     0 0 52px rgba(190,240,120,.045);
   scrollbar-width:thin; scrollbar-color:rgba(215,255,143,.65) rgba(255,255,255,.035);
 }
-/* لایه‌های شیشه‌ای (دقیقاً سبک مرجع) — بدون backdrop-filter روی المان اسکرول‌شونده */
+/* لایه‌های شیشه‌ای (سبک مرجع) — بدون backdrop-filter: پس‌زمینه سایدبار ثابت است و بلور فقط هزینه دارد */
 .sidebar-glass {
   position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
   background:
     linear-gradient(135deg, rgba(255,255,255,.07), transparent 26%),
     linear-gradient(180deg, rgba(34,42,35,.82), rgba(13,18,15,.88));
-  backdrop-filter:blur(24px) saturate(145%);
-  -webkit-backdrop-filter:blur(24px) saturate(145%);
 }
 .sidebar::before {
   content:""; position:absolute; inset:0; z-index:1; border-radius:inherit; pointer-events:none;
@@ -204,9 +201,7 @@
   border-radius:26px;
   background:
     linear-gradient(135deg, rgba(255,255,255,.06), transparent 30%),
-    linear-gradient(180deg, rgba(34,42,35,.72), rgba(13,18,15,.85));
-  backdrop-filter:blur(18px) saturate(140%);
-  -webkit-backdrop-filter:blur(18px) saturate(140%);
+    linear-gradient(180deg, rgba(34,42,35,.92), rgba(13,18,15,.95));
   box-shadow:0 18px 50px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.09) inset;
 }
 .topbar .tb-title { position:relative; min-width:0; padding-inline-start:13px; }
@@ -365,18 +360,18 @@
 @media (max-width: 860px) {
   .bottom-nav {
     display:flex; position:fixed; bottom:12px; left:12px; right:12px; z-index:999; height:68px;
-    background:rgba(12,21,18,.88); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    background:rgba(12,21,18,.95);
     border:1px solid rgba(178,148,95,.25); border-radius:22px;
     padding:6px 10px; justify-content:space-around; align-items:center;
     box-shadow:0 16px 40px rgba(0,0,0,.6);
   }
   .bn-item {
     flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-    color:var(--text-3); border-radius:16px; transition:all .25s ease; position:relative; padding:6px 2px;
+    color:var(--text-3); border-radius:16px; transition:color .25s ease, background .25s ease, transform .25s ease; position:relative; padding:6px 2px;
     height:100%;
   }
-  .bn-item .bn-ico { position:relative; display:grid; place-items:center; transition:all .25s ease; width:38px; height:38px; border-radius:12px; }
-  .bn-item .bn-lbl { font-size:.65rem; font-weight:800; opacity:.8; transition:all .25s ease; }
+  .bn-item .bn-ico { position:relative; display:grid; place-items:center; transition:background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease; width:38px; height:38px; border-radius:12px; }
+  .bn-item .bn-lbl { font-size:.65rem; font-weight:800; opacity:.8; transition:opacity .25s ease, transform .25s ease, color .25s ease; }
   .bn-item.active { color:var(--gold-light); }
   .bn-item.active .bn-ico { 
     background:linear-gradient(135deg, rgba(224,197,149,0.15), rgba(178,148,95,0.05));
