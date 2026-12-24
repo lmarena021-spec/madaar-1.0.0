@@ -2,7 +2,7 @@
    سایدبار — کارت شناور سبک مرجع، اجزای فشرده، هماهنگ با تم
    ============================================================ */
 .app-shell {
-  display:grid; grid-template-columns: calc(var(--sb-w, 300px) + 32px) 1fr; min-height:100vh;
+  display:block; min-height:100vh;
   --sb-ease: cubic-bezier(.2,.85,.25,1);
   --sb-w: 300px;
   --lime: #d7ff8f;
@@ -11,15 +11,16 @@
     radial-gradient(820px 520px at 92% -8%, rgba(163,197,110,.12), transparent 58%),
     radial-gradient(700px 460px at 4% 108%, rgba(215,255,143,.055), transparent 62%),
     var(--bg);
-  transition: grid-template-columns .36s var(--sb-ease);
 }
-.app-main { min-width:0; overflow-x:hidden; }
+.app-main { min-width:0; overflow-x:hidden; margin-inline-start:calc(var(--sb-w, 300px) + 32px); }
 
 .svg-defs { position:absolute; width:0; height:0; overflow:hidden; }
 .sidebar {
-  position: sticky; top:16px; align-self:start;
+  position: fixed; top:16px; right:16px;
+  width:var(--sb-w, 300px);
   height:calc(100vh - 32px);
-  margin:16px; padding:0; display:flex; flex-direction:column; overflow:hidden; z-index:20;
+  margin:0; padding:0; display:flex; flex-direction:column; z-index:20;
+  transition:width .4s var(--sb-ease), border-radius .4s var(--sb-ease);
   background:rgba(13,18,15,.18);
   border:1px solid rgba(224,255,184,.16);
   border-radius:26px;
@@ -58,6 +59,7 @@
 }
 /* برند با همون زبان سایت (app.css) */
 .side-head .brand .b-name { font-size:1.15rem; }
+.side-head .brand img { flex:none; }
 .brand-copy {
   max-width:150px; overflow:hidden; white-space:nowrap; text-align:right;
   transition:max-width .44s var(--sb-ease), opacity .16s ease, transform .36s var(--sb-ease);
@@ -323,7 +325,7 @@
 
 @media (max-width: 1080px) { .stat-cards { grid-template-columns: repeat(2,1fr); } .cols-2,.cols-3 { grid-template-columns:1fr; } }
 @media (max-width: 860px) {
-  .app-shell { grid-template-columns: 1fr; }
+  .app-main { margin-inline-start:0; }
   .sidebar {
     position:fixed; top:10px; bottom:10px; right:10px; left:auto;
     width:min(300px, calc(100vw - 20px)); height:auto; max-height:none; margin:0;
@@ -470,6 +472,9 @@ html.side-collapsed .sidebar .side-link[data-tip]:hover::after {
     font-size:.55rem; padding:0 4px; min-width:15px; text-align:center;
   }
 
+  html.side-collapsed .side-collapse[data-tip]:hover::after {
+    bottom:calc(100% + 8px); top:auto; right:calc(100% + 10px); left:auto; transform:none;
+  }
   html.side-collapsed .side-foot { padding:8px 8px 12px; }
   html.side-collapsed .side-foot .side-link { justify-content:center; gap:0; padding:0; }
   html.side-collapsed .side-foot .side-link .nav-label { max-width:0; opacity:0; }
