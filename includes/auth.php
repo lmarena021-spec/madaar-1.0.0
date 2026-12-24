@@ -87,7 +87,6 @@ function advisor_page_catalog(): array
         'exams'           => ['label'=>'آزمون‌ساز', 'icon'=>'clipboard', 'path'=>'admin/exams.php', 'aliases'=>['admin/exam_builder.php','admin/exam_results.php']],
         'internal_exam'   => ['label'=>'تحلیل آزمون', 'icon'=>'chart', 'path'=>'admin/internal_exam_reports.php'],
         'meetings'        => ['label'=>'جلسات', 'icon'=>'calendar', 'path'=>'admin/schedule_meeting.php'],
-        'online_sessions' => ['label'=>'جلسات آنلاین', 'icon'=>'video', 'path'=>'admin/online_sessions.php'],
         'messages'        => ['label'=>'پیام‌ها', 'icon'=>'message', 'path'=>'admin/messages.php'],
         'achievements'    => ['label'=>'دستاوردها', 'icon'=>'trophy', 'path'=>'admin/achievements.php'],
         'guide'           => ['label'=>'راهنما', 'icon'=>'book', 'path'=>'admin/guide.php'],
