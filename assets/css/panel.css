@@ -12,14 +12,14 @@
     radial-gradient(700px 460px at 4% 108%, rgba(215,255,143,.055), transparent 62%),
     var(--bg);
 }
-.app-main { min-width:0; overflow-x:hidden; margin-inline-start:calc(var(--sb-w, 300px) + 32px); }
+.app-main { min-width:0; overflow-x:hidden; margin-inline-start:332px; }
 
 .svg-defs { position:absolute; width:0; height:0; overflow:hidden; }
 .sidebar {
   position: fixed; top:16px; right:16px;
   width:var(--sb-w, 300px);
   height:calc(100vh - 32px);
-  margin:0; padding:0; display:flex; flex-direction:column; z-index:20;
+  margin:0; padding:0; display:flex; flex-direction:column; z-index:60;
   transition:width .4s var(--sb-ease), border-radius .4s var(--sb-ease);
   background:rgba(13,18,15,.18);
   border:1px solid rgba(224,255,184,.16);
@@ -39,6 +39,7 @@
     linear-gradient(135deg, rgba(255,255,255,.07), transparent 26%),
     linear-gradient(180deg, rgba(34,42,35,.82), rgba(13,18,15,.88));
 }
+.sidebar.is-animating { box-shadow:0 10px 28px rgba(0,0,0,.4); }
 .sidebar::before {
   content:""; position:absolute; inset:0; z-index:1; border-radius:inherit; pointer-events:none;
   background:
@@ -55,14 +56,14 @@
 .side-head .brand {
   display:flex; align-items:center; gap:10px; min-width:0;
   padding:0; border:none; margin:0; flex:0 1 auto; text-decoration:none;
-  transition:gap .48s var(--sb-ease);
+  transition:gap .4s var(--sb-ease);
 }
 /* برند با همون زبان سایت (app.css) */
 .side-head .brand .b-name { font-size:1.15rem; }
 .side-head .brand img { flex:none; }
 .brand-copy {
   max-width:150px; overflow:hidden; white-space:nowrap; text-align:right;
-  transition:max-width .44s var(--sb-ease), opacity .16s ease, transform .36s var(--sb-ease);
+  transition:max-width .4s var(--sb-ease), opacity .16s ease, transform .36s var(--sb-ease);
 }
 .side-collapse {
   flex:none; width:36px; height:36px; padding:0; display:grid; place-items:center;
@@ -70,18 +71,18 @@
   background:rgba(255,255,255,.05); color:#cfd8cc;
   cursor:pointer;
   transition:background .2s ease, border-color .2s ease, color .2s ease, transform .18s ease,
-             width .48s var(--sb-ease), height .48s var(--sb-ease);
+             width .4s var(--sb-ease), height .4s var(--sb-ease);
   -webkit-tap-highlight-color:transparent;
 }
 .side-collapse:hover { background:rgba(215,255,143,.1); color:var(--lime); border-color:rgba(215,255,143,.4); }
 .side-collapse:active { transform:scale(.94); }
-.side-collapse svg { width:18px; height:18px; transition:transform .48s var(--sb-ease); }
+.side-collapse svg { width:18px; height:18px; transition:transform .4s var(--sb-ease); }
 
 /* — خط زیر هدر: درخشش لایم (سبک مرجع) — */
 .header-line {
   position:relative; z-index:2; flex:none; height:1px; margin:0 22px;
   background:linear-gradient(90deg, transparent, rgba(215,255,143,.25), transparent);
-  transition:margin .48s var(--sb-ease);
+  transition:margin .4s var(--sb-ease);
 }
 
 /* — کپشن‌های منو (۴۸→۳۶) — */
@@ -107,7 +108,7 @@
   overflow-x:hidden; overflow-y:scroll; overscroll-behavior:contain;
   scroll-behavior:auto; -webkit-overflow-scrolling:touch;
   scrollbar-gutter:stable; padding:2px 12px 14px;
-  transition:padding .48s var(--sb-ease);
+  transition:padding .4s var(--sb-ease);
   scrollbar-width:thin; scrollbar-color:rgba(215,255,143,.65) rgba(255,255,255,.035);
 }
 .side-nav::-webkit-scrollbar { width:4px; }
@@ -131,7 +132,7 @@
   border:1px solid transparent; border-radius:14px;
   background:transparent; color:#dce5d8;
   font-size:13px; font-weight:400; text-align:right; text-decoration:none;
-  transition:padding .48s var(--sb-ease), gap .48s var(--sb-ease), border-radius .48s var(--sb-ease),
+  transition:padding .4s var(--sb-ease), gap .4s var(--sb-ease), border-radius .4s var(--sb-ease),
             color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .18s ease;
   -webkit-tap-highlight-color:transparent;
 }
@@ -170,7 +171,7 @@
   max-width:160px; overflow:hidden; white-space:nowrap;
   font-size:13px; font-weight:400; line-height:1.6;
   opacity:1; transform:translateX(0);
-  transition:max-width .44s var(--sb-ease), opacity .15s ease, transform .36s var(--sb-ease);
+  transition:max-width .4s var(--sb-ease), opacity .15s ease, transform .36s var(--sb-ease);
 }
 .sidebar .side-link .badge-count { background:rgba(215,255,143,.88); color:#17210c; }
 
@@ -261,6 +262,19 @@
 .panel-grid { display:grid; gap:18px; }
 .cols-2 { grid-template-columns: 1.6fr 1fr; }
 .cols-3 { grid-template-columns: repeat(3,1fr); }
+
+/* ---- پنل‌های خارج از دید: فقط هنگام نزدیک شدن layout/paint شوند ----
+   بازچینی تغییر عرض و اسکرول صفحات بلند سبک‌تر می‌شود.
+   استثناء: greet-card (دکور ::after بیرون کارت) و هر پنلی با data-tip
+   (containment رنگ تولتیپ را می‌برد — ایمنی مهم‌تر از بهینه‌سازی است). */
+.content > .panel:not(.greet-card):not(:has([data-tip])),
+.student-grid > .panel:not(:has([data-tip])),
+.exam-grid > .panel:not(:has([data-tip])) {
+  content-visibility:auto;
+  contain-intrinsic-size:auto 300px;
+}
+/* باز شدن منوی کارت: باید کاملاً رندر شود تا dropdown بریده نشود */
+.student-card.menu-open, .exam-card.menu-open { content-visibility:visible; }
 
 /* ---- panels: کارت‌های شیشه‌ای هماهنگ با سایدبار ---- */
 .panel {
@@ -361,42 +375,52 @@
 .bottom-nav { display:none; }
 @media (max-width: 860px) {
   .bottom-nav {
-    display:flex; position:fixed; bottom:12px; left:12px; right:12px; z-index:999; height:68px;
-    background:rgba(12,21,18,.95);
-    border:1px solid rgba(178,148,95,.25); border-radius:22px;
-    padding:6px 10px; justify-content:space-around; align-items:center;
-    box-shadow:0 16px 40px rgba(0,0,0,.6);
+    display:flex; position:fixed;
+    bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+    left:12px; right:12px; z-index:999; height:66px;
+    background:linear-gradient(180deg, rgba(26,36,30,.94), rgba(13,18,15,.97));
+    border:1px solid rgba(224,255,184,.15);
+    border-radius:22px;
+    padding:6px 8px;
+    justify-content:space-between; align-items:stretch; gap:2px;
+    box-shadow:0 20px 55px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.08) inset;
   }
   .bn-item {
-    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-    color:var(--text-3); border-radius:16px; transition:color .25s ease, background .25s ease, transform .25s ease; position:relative; padding:6px 2px;
-    height:100%;
+    flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    color:var(--text-3); border-radius:16px; position:relative; padding:4px 2px; height:100%;
+    transition:color .25s ease, transform .18s ease;
+    -webkit-tap-highlight-color:transparent;
   }
-  .bn-item .bn-ico { position:relative; display:grid; place-items:center; transition:background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease; width:38px; height:38px; border-radius:12px; }
-  .bn-item .bn-lbl { font-size:.65rem; font-weight:800; opacity:.8; transition:opacity .25s ease, transform .25s ease, color .25s ease; }
-  .bn-item.active { color:var(--gold-light); }
-  .bn-item.active .bn-ico { 
-    background:linear-gradient(135deg, rgba(224,197,149,0.15), rgba(178,148,95,0.05));
-    border:1px solid rgba(178,148,95,0.3);
-    color:var(--gold-light);
-    transform:translateY(-4px);
-    box-shadow:0 4px 12px rgba(178,148,95,0.15);
+  .bn-item:active { transform:scale(.93); }
+  .bn-item .bn-ico {
+    position:relative; display:grid; place-items:center; width:38px; height:38px; border-radius:13px;
+    border:1px solid transparent;
+    transition:background .28s ease, border-color .28s ease, color .28s ease, transform .28s ease, box-shadow .28s ease;
   }
-  .bn-item.active .bn-lbl { opacity:1; font-weight:900; color:var(--gold-light); transform:translateY(-2px); }
-  .bn-dot { position:absolute; top:2px; left:2px; width:8px; height:8px; border-radius:50%; background:var(--gold); border:2px solid var(--bg); }
+  .bn-item .bn-lbl { font-size:.66rem; font-weight:700; opacity:.75; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:opacity .25s ease, color .25s ease, transform .25s ease; }
+  .bn-item.active { color:#e2ffb0; }
+  .bn-item.active .bn-ico {
+    background:linear-gradient(105deg, rgba(215,255,143,.27), rgba(215,255,143,.085) 72%, rgba(215,255,143,.13));
+    border-color:rgba(215,255,143,.43);
+    color:#e2ffb0;
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,.3), 0 0 20px rgba(190,235,105,.14), 0 1px 0 rgba(255,255,255,.12) inset;
+  }
+  .bn-item.active .bn-lbl { opacity:1; font-weight:800; color:#e2ffb0; transform:translateY(-1px); }
+  .bn-item.active::before {
+    content:""; position:absolute; top:2px; left:50%; transform:translateX(-50%);
+    width:18px; height:3px; border-radius:999px;
+    background:linear-gradient(90deg, rgba(215,255,143,.35), var(--lime), rgba(215,255,143,.35));
+    box-shadow:0 0 10px rgba(215,255,143,.75);
+  }
+  .bn-dot {
+    position:absolute; top:1px; left:2px; width:9px; height:9px; border-radius:50%;
+    background:rgba(215,255,143,.95); border:2px solid #10150f;
+    box-shadow:0 0 6px rgba(215,255,143,.6);
+  }
   /* فضای پایین برای محتوا تا زیر نوار نرود */
   .content { padding-bottom: 96px !important; }
 }
-@media (max-width: 520px) {
-  /* کارت‌های آمار ۲ ستونه و فشرده */
-  .stat-cards { grid-template-columns:1fr 1fr; gap:10px; }
-  .stat { flex-direction:column; align-items:flex-start; gap:8px; text-align:right; }
-  .stat .icon-tile { width:40px; height:40px; border-radius:12px; }
-  .stat .v { font-size:1.5rem; }
-  .stat .k { font-size:.76rem; }
-  .panel { padding:15px; }
-}
-
 /* ============================================================
    Mobile polish pass — student/admin panels stay readable and tappable
    ============================================================ */
@@ -426,7 +450,7 @@
    Panel shell polish pass — cleaner admin/student workspace
    ============================================================ */
 /* پس‌زمینه پوسته در region1 بالا تعریف شده است */
-.side-link svg{opacity:.9;flex-shrink:0}.side-link.active{box-shadow:inset 0 0 0 1px rgba(107,136,114,.16)}.content{display:flex;flex-direction:column;gap:18px}.content>.panel:first-child,.content>.between:first-child{margin-top:0}.student-grid,.exam-grid{gap:18px}.student-card,.exam-card{min-height:0}.sc-actions,.flex.gap-2.mt-4{row-gap:8px}.panel .panel{box-shadow:none}@media(min-width:861px){.app-main{display:flex;flex-direction:column}.content{flex:1}.topbar{padding-inline:24px}}@media(max-width:860px){.sidebar{padding-bottom:90px}.side-link{min-height:46px}.content{gap:14px}.bottom-nav{box-shadow:0 -12px 30px rgba(0,0,0,.28)}.bn-item{min-width:0}.bn-item .bn-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+.side-link svg{opacity:.9;flex-shrink:0}.side-link.active{box-shadow:inset 0 0 0 1px rgba(107,136,114,.16)}.content{display:flex;flex-direction:column;gap:18px}.content>.panel:first-child,.content>.between:first-child{margin-top:0}.student-grid,.exam-grid{gap:18px}.student-card,.exam-card{min-height:0}.sc-actions,.flex.gap-2.mt-4{row-gap:8px}.panel .panel{box-shadow:none}@media(min-width:861px){.app-main{display:flex;flex-direction:column}.content{flex:1}.topbar{padding-inline:24px}html.side-narrow .app-main{margin-inline-start:112px}}@media(max-width:860px){.sidebar{padding-bottom:90px}.side-link{min-height:46px}.content{gap:14px}.bn-item{min-width:0}.bn-item .bn-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
 
 /* ============================================================
    ریل جمع‌شده (دسکتاپ) + تولتیپ‌ها — فشرده و هماهنگ
