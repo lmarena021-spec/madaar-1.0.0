@@ -1,30 +1,212 @@
 /* =============== Dashboard / Panel layout =============== */
-.app-shell { display:grid; grid-template-columns: 256px 1fr; min-height:100vh; }
+.app-shell {
+  display:grid; grid-template-columns: calc(var(--sb-w, 340px) + 32px) 1fr; min-height:100vh;
+  /* — توکن‌های سایدبار شیشه‌ای (طراحی مرجع) — */
+  --sb-ease: cubic-bezier(.2,.85,.25,1);
+  --sb-w: 340px;
+  --lime: #d7ff8f;
+  --lime-deep: #a9d96a;
+  transition: grid-template-columns .48s var(--sb-ease);
+  will-change: grid-template-columns;
+}
 .app-main { min-width:0; overflow-x:hidden; }
 
-/* ---- sidebar ---- */
+/* =============== Sidebar — کارت شناور شیشه‌ای (طراحی مرجع) =============== */
+.svg-defs { position:absolute; width:0; height:0; overflow:hidden; }
 .sidebar {
-  position: sticky; top:0; height:100vh; overflow-y:auto;
-  background: linear-gradient(180deg, var(--surface), var(--bg-2));
-  border-left: 1px solid var(--border-soft); padding: 22px 16px; display:flex; flex-direction:column;
+  position: sticky; top:16px; height:calc(100vh - 32px); max-height:calc(100vh - 32px);
+  margin:16px; padding:0; display:flex; flex-direction:column; overflow:hidden; z-index:20;
+  border:1px solid rgba(224,255,184,.17); border-radius:29px;
+  background:rgba(13,18,15,.18); color-scheme:dark;
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.48),
+    0 0 0 1px rgba(0,0,0,.22) inset,
+    0 1px 0 rgba(255,255,255,.11) inset,
+    0 0 52px rgba(190,240,120,.045);
+  transition:border-radius .48s var(--sb-ease);
+  scrollbar-width:thin; scrollbar-color:rgba(215,255,143,.65) rgba(255,255,255,.035);
 }
-.sidebar .brand { padding: 0 8px 22px; }
-.side-nav { display:flex; flex-direction:column; gap:4px; flex:1; }
-.side-nav .label { font-size:.72rem; color: var(--text-faint); font-weight:700; letter-spacing:.08em; padding: 16px 12px 8px; }
+/* لایه‌های شیشه‌ای به‌جای backdrop-filter روی المان اسکرول‌شونده تا اسکرول سبک بماند */
+.sidebar-glass {
+  position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.07), transparent 26%),
+    linear-gradient(180deg, rgba(34,42,35,.82), rgba(13,18,15,.88));
+  backdrop-filter:blur(24px) saturate(145%);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+}
+.sidebar::before {
+  content:""; position:absolute; inset:0; z-index:1; border-radius:inherit; pointer-events:none;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(215,255,143,.075), transparent 34%),
+    linear-gradient(115deg, rgba(255,255,255,.035), transparent 30%, transparent 74%, rgba(215,255,143,.018));
+}
+.sidebar::after {
+  content:""; position:absolute; top:26px; bottom:26px; left:0; width:1px; z-index:1;
+  pointer-events:none; opacity:.65;
+  background:linear-gradient(180deg, transparent, rgba(215,255,143,.25), transparent);
+}
+
+/* — سربرگ: برند + دکمه جمع‌وجور — */
+.side-head {
+  position:relative; z-index:2; flex:0 0 136px; height:136px; padding:0; border:none; margin:0;
+}
+.side-head .brand {
+  position:absolute; top:20px; right:22px;
+  display:flex; align-items:center; gap:13px; min-width:0;
+  padding:0; border:none; margin:0; flex:none;
+  transition:top .48s var(--sb-ease), right .48s var(--sb-ease), gap .48s var(--sb-ease);
+}
+.side-head .brand img {
+  width:56px; height:56px; padding:3px;
+  border:1px solid rgba(224,255,184,.2); border-radius:18px;
+  background:linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.022));
+  box-shadow:0 10px 26px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.1) inset;
+  object-fit:cover;
+}
+.brand-copy {
+  max-width:170px; overflow:hidden; white-space:nowrap; text-align:right;
+  transition:max-width .44s var(--sb-ease), opacity .16s ease, transform .36s var(--sb-ease);
+}
+.side-head .brand .b-name {
+  display:block; font-size:30px; font-weight:700; line-height:1.15; letter-spacing:0;
+  color:#e9ffd2; background:none; -webkit-text-fill-color:#e9ffd2;
+  text-shadow:0 0 26px rgba(215,255,143,.14);
+}
+.side-head .brand .b-sub {
+  display:block; direction:ltr; margin-top:8px;
+  font-family:Arial, sans-serif; font-size:10px; font-weight:600; letter-spacing:3px; color:#bcc7b9;
+}
+.side-collapse {
+  position:absolute; z-index:3; top:38px; left:22px;
+  width:44px; height:44px; padding:0; display:grid; place-items:center; flex:none;
+  border:1px solid rgba(255,255,255,.14); border-radius:15px;
+  background:linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+  color:#edf4e9;
+  box-shadow:0 9px 22px rgba(0,0,0,.2), 0 1px 0 rgba(255,255,255,.08) inset;
+  cursor:pointer;
+  transition:background .22s ease, border-color .22s ease, transform .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.side-collapse:hover { border-color:rgba(215,255,143,.36); background:rgba(215,255,143,.1); }
+.side-collapse:active { transform:scale(.94); }
+.side-collapse svg { width:21px; height:21px; transition:transform .48s var(--sb-ease); }
+
+/* — خط جداکننده زیر سربرگ — */
+.header-line {
+  position:relative; z-index:2; flex:none; height:1px; margin:0 22px;
+  background:linear-gradient(90deg, transparent, rgba(215,255,143,.25), transparent);
+  transition:margin .48s var(--sb-ease);
+}
+
+/* — کپشن‌های منو — */
+.menu-caption, .side-nav .label {
+  position:relative; z-index:2; flex:none; height:48px;
+  display:flex; align-items:center; padding:0 26px; margin:0;
+  color:#aab5a7; font-size:12px; font-weight:400; letter-spacing:normal;
+}
+.menu-caption > span, .side-nav .label > span {
+  max-width:140px; overflow:hidden; white-space:nowrap; opacity:1;
+  transition:max-width .36s var(--sb-ease), opacity .14s ease;
+}
+.menu-caption::after, .side-nav .label::after {
+  content:""; width:0; height:1px; margin-inline-start:auto;
+  background:rgba(215,255,143,.3);
+  transition:width .4s var(--sb-ease);
+}
+
+/* — فهرست اسکرول‌شونده (اسکرول بومی؛ بدون هندلر JS) — */
+.side-nav {
+  position:relative; z-index:2; flex:1 1 auto; min-height:0;
+  display:flex; flex-direction:column; gap:7px;
+  overflow-x:hidden; overflow-y:scroll; overscroll-behavior:contain;
+  scroll-behavior:auto; -webkit-overflow-scrolling:touch;
+  scrollbar-gutter:stable; padding:2px 14px 20px;
+  transition:padding .48s var(--sb-ease);
+  scrollbar-width:thin; scrollbar-color:rgba(215,255,143,.65) rgba(255,255,255,.035);
+}
+.side-nav::-webkit-scrollbar { width:4px; }
+.side-nav::-webkit-scrollbar-track { border-radius:999px; background:rgba(255,255,255,.025); }
+.side-nav::-webkit-scrollbar-thumb {
+  border-radius:999px;
+  background:linear-gradient(180deg, rgba(215,255,143,.78), rgba(145,184,92,.58));
+  box-shadow:0 0 10px rgba(215,255,143,.18);
+}
+
+/* — آیتم‌های منو — */
 .side-link {
-  display:flex; align-items:center; gap:12px; padding: 11px 13px; border-radius: var(--r-sm);
-  color: var(--text-2); font-weight:600; font-size:.94rem; transition:.2s var(--ease); position:relative;
+  display:flex; align-items:center; gap:12px; padding:11px 13px; border-radius:var(--r-sm);
+  color:var(--text-2); font-weight:600; font-size:.94rem; transition:.2s var(--ease); position:relative;
 }
-.side-link:hover { background: var(--surface-2); color: var(--text); }
-.side-link.active { background: var(--sage-glass); color: var(--sage-light); }
-.side-link.active::before { content:''; position:absolute; right:-16px; top:50%; transform:translateY(-50%); width:4px; height:22px; border-radius:3px; background: var(--grad-gold); }
-.side-link .badge-count { margin-right:auto; background: var(--gold); color:#1a1206; font-size:.7rem; padding:1px 8px; border-radius:999px; font-weight:800; }
-.side-foot { padding-top: 14px; border-top:1px solid var(--border-soft); }
-.side-user { display:flex; align-items:center; gap:11px; padding: 10px 12px; border-radius: var(--r-sm); }
-.side-user .ava { width:38px; height:38px; border-radius:50%; background: var(--grad-sage); display:grid; place-items:center; font-weight:800; color:#0c1512; flex-shrink:0; }
-.side-user .nm { font-weight:700; font-size:.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.side-user .rl { font-size:.74rem; color: var(--text-3); }
+.side-link:hover { background:var(--surface-2); color:var(--text); }
+.side-link .badge-count { margin-right:auto; background:var(--gold); color:#1a1206; font-size:.7rem; padding:1px 8px; border-radius:999px; font-weight:800; }
+.sidebar .side-link {
+  width:100%; min-height:60px; height:60px; flex:0 0 60px;
+  justify-content:flex-start; gap:14px; padding:0 16px;
+  border:1px solid transparent; border-radius:17px;
+  background:transparent; color:#dce5d8;
+  font-size:14px; font-weight:400; text-align:right; text-decoration:none;
+  transition:padding .48s var(--sb-ease), gap .48s var(--sb-ease), border-radius .48s var(--sb-ease),
+            color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+@media (hover:hover) {
+  .sidebar .side-link:hover {
+    transform:translateY(-1px);
+    border-color:rgba(255,255,255,.07);
+    background:rgba(255,255,255,.052);
+    color:#dce5d8;
+  }
+}
+.sidebar .side-link:active { transform:scale(.985); }
+.sidebar .side-link:focus-visible { outline:2px solid var(--lime); outline-offset:3px; }
+.sidebar .side-link.active {
+  border-color:rgba(215,255,143,.43);
+  background:linear-gradient(105deg, rgba(215,255,143,.27), rgba(215,255,143,.085) 72%, rgba(215,255,143,.13));
+  color:#e2ffb0;
+  box-shadow:0 10px 28px rgba(0,0,0,.22), 0 0 28px rgba(190,235,105,.07), 0 1px 0 rgba(255,255,255,.1) inset;
+  font-weight:700;
+}
+.sidebar .side-link.active .nav-icon { filter:drop-shadow(0 0 7px rgba(215,255,143,.25)); }
+.sidebar .side-link.active .nav-label { font-weight:700; }
+.sidebar .side-link::before {
+  content:""; position:absolute; inset-inline-start:-8px; top:50%;
+  width:4px; height:28px; border-radius:999px;
+  background:var(--lime); box-shadow:0 0 15px rgba(215,255,143,.7);
+  opacity:0; transform:translateY(-50%) scaleY(.25);
+  transition:opacity .22s ease, transform .36s var(--sb-ease);
+  pointer-events:none;
+}
+.sidebar .side-link.active::before { opacity:1; transform:translateY(-50%) scaleY(1); }
+.sidebar .side-link svg { opacity:1; flex-shrink:0; }
+.nav-icon { width:28px; height:28px; flex:0 0 28px; display:grid; place-items:center; }
+.nav-icon .icon { width:26px; height:26px; display:block; }
+.nav-label {
+  max-width:200px; overflow:hidden; white-space:nowrap;
+  font-size:14px; font-weight:400; line-height:1.6;
+  opacity:1; transform:translateX(0);
+  transition:max-width .44s var(--sb-ease), opacity .15s ease, transform .36s var(--sb-ease);
+}
+.sidebar .side-link .badge-count { background:rgba(215,255,143,.88); color:#17210c; }
+
+/* — پابرگ: کاربر + لینک‌های حساب — */
+.side-foot {
+  position:relative; z-index:2; flex:none;
+  padding:12px 14px 16px; border-top:1px solid rgba(224,255,143,.12);
+}
+.side-user {
+  display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:17px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06);
+}
+.side-user .ava { width:40px; height:40px; border-radius:50%; background:var(--grad-sage); display:grid; place-items:center; font-weight:800; color:#0c1512; flex-shrink:0; }
+.side-user .nm { font-weight:700; font-size:.9rem; color:#f0f6ec; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.side-user .rl { font-size:.75rem; color:#a6b1a4; }
 .side-user .su-txt { flex:1; min-width:0; }
+.side-foot .side-link { min-height:46px; height:46px; flex:0 0 46px; font-size:13px; padding:0 14px; border-radius:15px; }
+.side-foot .side-link.muted { color:var(--text-3); }
+.side-foot .side-link.danger { color:var(--danger); }
+.side-foot .side-link.muted:hover { color:var(--text-2); }
+.side-foot .side-link.danger:hover { color:var(--danger); background:rgba(255,107,53,.08); border-color:rgba(255,107,53,.25); }
 
 /* ---- topbar ---- */
 .topbar {
@@ -112,8 +294,13 @@
 @media (max-width: 1080px) { .stat-cards { grid-template-columns: repeat(2,1fr); } .cols-2,.cols-3 { grid-template-columns:1fr; } }
 @media (max-width: 860px) {
   .app-shell { grid-template-columns: 1fr; }
-  .sidebar { position:fixed; right:0; top:0; width:270px; z-index:200; transform: translateX(105%); transition:.3s var(--ease); }
-  .sidebar.open { transform:none; box-shadow: var(--sh-lg); }
+  .sidebar {
+    position:fixed; top:10px; bottom:10px; right:10px; left:auto;
+    width:min(340px, calc(100vw - 20px)); height:auto; max-height:none; margin:0;
+    z-index:200; transform:translateX(calc(100% + 24px));
+    transition:transform .3s var(--sb-ease), border-radius .3s var(--sb-ease);
+  }
+  .sidebar.open { transform:none; box-shadow:0 30px 90px rgba(0,0,0,.6); }
   .sidebar-overlay { display:block; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:150; opacity:0; visibility:hidden; transition:.3s; }
   .sidebar-overlay.open { opacity:1; visibility:visible; }
   .mobile-bar { display:grid !important; place-items:center; }
@@ -205,64 +392,63 @@
    Panel shell polish pass — cleaner admin/student workspace
    ============================================================ */
 .app-shell{background:radial-gradient(900px 520px at 78% -12%,rgba(203,172,128,.075),transparent 55%),var(--bg)}
-.sidebar{box-shadow:-12px 0 36px rgba(0,0,0,.14);scrollbar-width:thin}.sidebar .brand{border-bottom:1px solid var(--border-soft);margin-bottom:8px}.side-nav .label{margin-top:8px}.side-link svg{opacity:.9;flex-shrink:0}.side-link.active{box-shadow:inset 0 0 0 1px rgba(107,136,114,.16)}.side-foot{margin-top:12px}.content{display:flex;flex-direction:column;gap:18px}.content>.panel:first-child,.content>.between:first-child{margin-top:0}.student-grid,.exam-grid{gap:18px}.student-card,.exam-card{min-height:0}.sc-actions,.flex.gap-2.mt-4{row-gap:8px}.panel .panel{box-shadow:none}@media(min-width:861px){.app-main{display:flex;flex-direction:column}.content{flex:1}.sidebar{width:256px}.topbar{padding-inline:28px}}@media(max-width:860px){.sidebar{padding-bottom:90px}.side-link{min-height:46px}.content{gap:14px}.bottom-nav{box-shadow:0 -12px 30px rgba(0,0,0,.28)}.bn-item{min-width:0}.bn-item .bn-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+.side-link svg{opacity:.9;flex-shrink:0}.side-link.active{box-shadow:inset 0 0 0 1px rgba(107,136,114,.16)}.content{display:flex;flex-direction:column;gap:18px}.content>.panel:first-child,.content>.between:first-child{margin-top:0}.student-grid,.exam-grid{gap:18px}.student-card,.exam-card{min-height:0}.sc-actions,.flex.gap-2.mt-4{row-gap:8px}.panel .panel{box-shadow:none}@media(min-width:861px){.app-main{display:flex;flex-direction:column}.content{flex:1}.topbar{padding-inline:28px}}@media(max-width:860px){.sidebar{padding-bottom:90px}.side-link{min-height:46px}.content{gap:14px}.bottom-nav{box-shadow:0 -12px 30px rgba(0,0,0,.28)}.bn-item{min-width:0}.bn-item .bn-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
 
 /* ============================================================
-   Sidebar redesign — سربرگ با دکمه جمع‌وجور + ریل آیکونی دسکتاپ
+   ریل جمع‌شده (دسکتاپ) + تولتیپ‌ها + حرکات کاهش‌یافته — طراحی مرجع
    ============================================================ */
-.side-head {
-  display:flex; align-items:center; justify-content:space-between; gap:8px;
-  padding:0 4px 14px; margin-bottom:6px; border-bottom:1px solid var(--border-soft);
-}
-.side-head .brand { padding:0; border-bottom:none; margin:0; flex:1; min-width:0; }
-.side-collapse {
-  flex:none; width:32px; height:32px; border-radius:10px;
-  border:1px solid var(--border-soft); background:var(--surface-2); color:var(--text-3);
-  display:grid; place-items:center; cursor:pointer; transition:.2s var(--ease);
-}
-.side-collapse:hover { background:var(--surface-3); color:var(--text); border-color:var(--border); }
-.side-collapse svg { display:block; transition:transform .25s var(--ease); }
-html.side-collapsed .side-collapse svg { transform:scaleX(-1); }
-
-/* راهنمای شناور فقط وقتی برچسب‌ها پنهان‌اند (ریل جمع‌شده) */
-.sidebar .side-link[data-tip]:hover::after { content:none; }
-html.side-collapsed .sidebar .side-link[data-tip]:hover::after { content:attr(data-tip); }
 
 /* دکمه جمع‌وجور فقط دسکتاپ — موبایل دکمه منوی توپ‌بار را دارد */
 @media (max-width:860px) {
   .side-collapse { display:none; }
 }
 
-/* اسکرول‌بار سایدبار: تیره و ظریف (نه سفید سیستمی) */
-.sidebar { scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.16) transparent; }
-.sidebar::-webkit-scrollbar { width:7px; height:7px; }
-.sidebar::-webkit-scrollbar-track { background:transparent; }
-.sidebar::-webkit-scrollbar-thumb { background:rgba(255,255,255,.14); border-radius:999px; border:2px solid transparent; background-clip:content-box; }
-.sidebar::-webkit-scrollbar-thumb:hover { background:rgba(255,255,255,.3); background-clip:content-box; }
-
-/* تولتیپ ریل جمع‌شده: در عرض ۸۴px جا می‌ماند تا از سایدبار بیرون نزند (جلوگیری از اسکرول افقی) */
+/* راهنمای شناور فقط وقتی برچسب‌ها پنهان‌اند (ریل جمع‌شده) */
+.sidebar .side-link[data-tip]:hover::after { content:none; }
+html.side-collapsed .sidebar .side-link[data-tip]:hover::after { content:attr(data-tip); }
+/* تولتیپ ریل جمع‌شده: در عرض ۹۲px جا می‌ماند تا از سایدبار بیرون نزند (جلوگیری از اسکرول افقی) */
 html.side-collapsed .sidebar .side-link[data-tip]:hover::after {
   max-width:74px; width:max-content; white-space:normal;
   font-size:.68rem; line-height:1.5; padding:4px 7px; text-align:center;
 }
 
 @media (min-width:861px) {
-  .app-shell { transition:grid-template-columns .25s var(--ease); }
-  html.side-collapsed .app-shell { grid-template-columns:84px 1fr; }
-  html.side-collapsed .sidebar { width:auto; padding:18px 8px; }
-  html.side-collapsed .side-head { flex-direction:column; gap:10px; padding:0 0 12px; }
-  html.side-collapsed .side-head .brand { flex:none; justify-content:center; }
-  html.side-collapsed .side-head .brand > span { display:none; }
-  html.side-collapsed .side-head .brand img { width:34px; height:34px; }
-  html.side-collapsed .side-nav .label { display:none; }
-  html.side-collapsed .side-link { justify-content:center; gap:0; padding:11px 6px; }
-  html.side-collapsed .side-link > span:not(.badge-count) { display:none; }
-  html.side-collapsed .side-link .badge-count {
+  html.side-collapsed .app-shell { grid-template-columns: calc(92px + 32px) 1fr; }
+  html.side-collapsed .sidebar { border-radius:27px; }
+
+  html.side-collapsed .side-head .brand { top:16px; right:calc(50% - 28px); gap:0; }
+  html.side-collapsed .side-head .brand-copy { max-width:0; opacity:0; transform:translateX(12px); }
+  html.side-collapsed .side-collapse { top:82px; left:calc(50% - 22px); }
+  html.side-collapsed .side-collapse svg { transform:rotate(180deg); }
+  html.side-collapsed .header-line { margin:0 16px; }
+
+  html.side-collapsed .menu-caption,
+  html.side-collapsed .side-nav .label { justify-content:center; padding:0; }
+  html.side-collapsed .menu-caption > span,
+  html.side-collapsed .side-nav .label > span { max-width:0; opacity:0; }
+  html.side-collapsed .menu-caption::after,
+  html.side-collapsed .side-nav .label::after { width:28px; margin:0; }
+
+  html.side-collapsed .side-nav { padding:2px 12px 20px; }
+  html.side-collapsed .sidebar .side-link { justify-content:center; gap:0; padding:0; }
+  html.side-collapsed .sidebar .side-link .nav-label { max-width:0; opacity:0; transform:translateX(12px); }
+  html.side-collapsed .sidebar .side-link .badge-count {
     position:absolute; top:4px; left:6px; margin:0;
     font-size:.58rem; padding:0 4px; min-width:16px; text-align:center;
   }
-  html.side-collapsed .side-link.active::before { right:-8px; }
-  html.side-collapsed .side-foot { padding-top:10px; }
+
+  html.side-collapsed .side-foot { padding:10px 12px 14px; }
+  html.side-collapsed .side-foot .side-link { justify-content:center; gap:0; padding:0; }
+  html.side-collapsed .side-foot .side-link .nav-label { max-width:0; opacity:0; }
   html.side-collapsed .side-user { justify-content:center; padding:8px 4px; gap:0; }
-  html.side-collapsed .side-user .su-txt { display:none; }
+  html.side-collapsed .side-user .su-txt { max-width:0; opacity:0; overflow:hidden; }
+}
+
+/* احترام به ترجیح کاهش حرکت سیستم — فقط برای سایدبار */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .sidebar *, .sidebar *::before, .sidebar *::after {
+    transition-duration:.01ms !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+  }
 }

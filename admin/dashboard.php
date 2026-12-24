@@ -98,46 +98,6 @@ try {
 </div>
 <?php endforeach; ?>
 
-<?php
-// بنر کلاس‌های آنلاین LIVE یا زمان‌بندی‌شده امروز
-require_once __DIR__ . '/../includes/online_sessions.php';
-try {
-    online_sessions_schema_ready();
-    $liveClasses = online_sessions_for_advisor((int)$u['id']);
-    $liveNow = array_filter($liveClasses, fn($s) => ($s['status'] ?? '') === 'live');
-    $todayScheduled = array_filter($liveClasses, fn($s) => ($s['status'] ?? '') === 'scheduled' && !empty($s['scheduled_at']) && substr((string)$s['scheduled_at'], 0, 10) === date('Y-m-d'));
-} catch (Throwable $e) {
-    $liveNow = [];
-    $todayScheduled = [];
-}
-foreach ($liveNow as $lc): ?>
-<div class="panel" style="background: linear-gradient(135deg, #0c1a12, #102218); border: 2px solid #6ee7a0; border-radius: 18px; padding: 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: 0 0 24px rgba(110,231,160,0.15);">
-  <div style="display: flex; align-items: center; gap: 14px;">
-    <div style="background: rgba(110,231,160,.15); color: #6ee7a0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem;">🔴</div>
-    <div>
-      <span style="font-size: 11px; color: #6ee7a0; font-weight: 900;">کلاس آنلاین فعال · LIVE</span>
-      <h3 style="font-size: 15px; font-weight: 900; color: var(--text-1); margin-top: 3px;"><?= e($lc['title']) ?></h3>
-      <p class="muted" style="font-size: 12px; margin-top: 2px;">شروع: <?= !empty($lc['started_at']) ? fa_num(substr((string)$lc['started_at'], 11, 5)) : 'اکنون' ?> · <?= fa_num((int)$lc['duration_min']) ?> دقیقه</p>
-    </div>
-  </div>
-  <a href="<?= url('online_room.php?session='.(int)$lc['id']) ?>" class="btn btn-gold btn-sm" style="font-weight: 900; background: #6ee7a0; color: #0b0d10;">ورود به اتاق</a>
-</div>
-<?php endforeach; ?>
-
-<?php foreach ($todayScheduled as $sc): ?>
-<div class="panel" style="background: linear-gradient(135deg, #1a1e25, #12151a); border: 1px solid rgba(110,231,160,.3); border-radius: 18px; padding: 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-  <div style="display: flex; align-items: center; gap: 14px;">
-    <div style="background: rgba(110,231,160,.10); color: #6ee7a0; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem;">🎥</div>
-    <div>
-      <span style="font-size: 11px; color: var(--text-3); font-weight: 900;">کلاس آنلاین امروز</span>
-      <h3 style="font-size: 14px; font-weight: 900; color: var(--text-1); margin-top: 3px;"><?= e($sc['title']) ?></h3>
-      <p class="muted" style="font-size: 12px; margin-top: 2px;">ساعت <?= fa_num(substr((string)$sc['scheduled_at'], 11, 5)) ?> · <?= fa_num((int)$sc['duration_min']) ?> دقیقه</p>
-    </div>
-  </div>
-  <a href="<?= url('admin/online_sessions.php') ?>" class="btn btn-ghost btn-sm" style="font-weight: 900;">مدیریت جلسات آنلاین</a>
-</div>
-<?php endforeach; ?>
-
 <!-- stat cards -->
 <div class="stat-cards">
   <div class="panel stat reveal in"><span class="icon-tile sage"><?= icon('users',26) ?></span><div><div class="v" data-live-advisor="students_total"><?= fa_num($stats['total']) ?></div><div class="k">کل دانش‌آموزان</div></div></div>

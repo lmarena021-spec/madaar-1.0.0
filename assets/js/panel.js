@@ -24,6 +24,14 @@
     });
   }
 
+  // Escape: اول درِ موبایل را می‌بندد، وگرنه منوی دسکتاپ را جمع می‌کند (رفتار طراحی مرجع)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (sb?.classList.contains('open')) { close(); return; }
+    const t = document.querySelector('[data-side-toggle]');
+    if (t && window.matchMedia('(min-width:861px)').matches && !document.documentElement.classList.contains('side-collapsed')) t.click();
+  });
+
   // bars animate
   document.querySelectorAll('.bar[data-h]').forEach(b => {
     requestAnimationFrame(() => setTimeout(() => { b.style.height = b.dataset.h + '%'; }, 100));

@@ -133,7 +133,7 @@ function logo_svg(int $size = 38): string
 function brand_block(): string
 {
     return '<a href="' . url('') . '" class="brand">' . logo_svg(40)
-        . '<span><span class="b-name gradient-text">' . e(APP_NAME) . '</span>'
+        . '<span class="brand-copy"><span class="b-name gradient-text">' . e(APP_NAME) . '</span>'
         . '<span class="b-sub">STUDY OS</span></span></a>';
 }
 

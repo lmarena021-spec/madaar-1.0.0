@@ -36,51 +36,6 @@ panel_start('جلسات مشاوره من', 'برنامه جلسات همفکر�
   </div>
 </div>
 
-<?php
-// نمایش کلاس‌های آنلاین LIVE و زمان‌بندی‌شده
-require_once __DIR__ . '/../includes/online_sessions.php';
-try {
-    online_sessions_schema_ready();
-    $onlineSessions = online_sessions_for_student((int)$u['id']);
-    $liveOnline = array_values(array_filter($onlineSessions, fn($s) => ($s['status'] ?? '') === 'live'));
-    $upcomingOnline = array_values(array_filter($onlineSessions, fn($s) => ($s['status'] ?? '') === 'scheduled'));
-} catch (Throwable $e) {
-    $liveOnline = [];
-    $upcomingOnline = [];
-}
-?>
-
-<?php foreach ($liveOnline as $lo): ?>
-<div class="panel" style="background: linear-gradient(135deg, #0c1a12, #102218); border: 2px solid #6ee7a0; border-radius: 18px; padding: 18px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: 0 0 24px rgba(110,231,160,0.15); animation: pulseGlow 2s infinite alternate;">
-  <div style="display: flex; align-items: center; gap: 14px;">
-    <div style="background: rgba(110,231,160,.15); color: #6ee7a0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem;">🔴</div>
-    <div>
-      <span style="font-size: 11px; color: #6ee7a0; font-weight: 900;">کلاس آنلاین فعال · LIVE</span>
-      <h3 style="font-size: 15px; font-weight: 900; color: var(--text-1); margin-top: 3px;"><?= e($lo['title']) ?></h3>
-      <p class="muted" style="font-size: 12px; margin-top: 2px;">مشاور: <?= e($lo['advisor_name'] ?? '—') ?> · <?= fa_num((int)$lo['duration_min']) ?> دقیقه</p>
-    </div>
-  </div>
-  <a href="<?= url('online_room.php?session='.(int)$lo['id']) ?>" class="btn btn-gold btn-sm" style="font-weight: 900; background: #6ee7a0; color: #0b0d10;">ورود به اتاق کلاس</a>
-</div>
-<?php endforeach; ?>
-
-<?php foreach ($upcomingOnline as $uo): ?>
-<div class="panel" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(110,231,160,.2); border-radius: 16px; padding: 14px 18px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-  <div style="display: flex; align-items: center; gap: 12px;">
-    <div style="background: rgba(110,231,160,.10); color: #6ee7a0; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem;">🎥</div>
-    <div>
-      <span style="font-size: 10px; color: var(--text-3); font-weight: 800;">کلاس آنلاین زمان‌بندی‌شده</span>
-      <div style="font-size: 14px; font-weight: 900; color: var(--text-1); margin-top: 2px;"><?= e($uo['title']) ?></div>
-      <div class="muted" style="font-size: 12px; margin-top: 2px;">
-        <?= !empty($uo['scheduled_at']) ? jalali_date(substr((string)$uo['scheduled_at'], 0, 10)) . ' ساعت ' . fa_num(substr((string)$uo['scheduled_at'], 11, 5)) : '—' ?>
-        · <?= fa_num((int)$uo['duration_min']) ?> دقیقه
-      </div>
-    </div>
-  </div>
-  <span class="badge badge-gold" style="font-size: 10px; font-weight: 900;">منتظر شروع مشاور</span>
-</div>
-<?php endforeach; ?>
-
 <div class="panel" style="background: rgba(20,32,27,0.7); border: 1px solid rgba(107, 136, 114, 0.25); border-radius: 22px; padding: 26px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); margin-bottom: 24px;">
   <div class="panel-head" style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 12px;">
     <h3 style="font-size: 1.15rem; font-weight: 900; color: var(--text-1); display: flex; align-items: center; gap: 8px;">

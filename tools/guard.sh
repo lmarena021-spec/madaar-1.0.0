@@ -172,15 +172,23 @@ cmd_check() {
   lint_all_php
 
   # ۲) لینت JS
+  # فایل‌های حذف‌شده: لینت ندارند — فقط گزارش می‌شوند
+  local deleted
+  deleted=$(echo "$changed" | while IFS= read -r f; do [ -f "$f" ] || echo "$f"; done)
+  if [ -n "$deleted" ]; then
+    hdr "فایل‌های حذف‌شده (گزارش)"
+    echo "$deleted" | sed 's/^/  - حذف: /'
+  fi
+
   local changed_js
-  changed_js=$(echo "$changed" | grep -E '\.js$' | tr '\n' ' ')
+  changed_js=$(echo "$changed" | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done | grep -E '\.js$' | tr '\n' ' ')
   if [ -n "${changed_js// }" ]; then lint_js $changed_js; else
     hdr "۲) بررسی سینتکس JS"; note "فایل JS تغییر نکرده (کل پروژه در snapshot پایه سالم بود)"
   fi
 
   # ۳) CSS تغییریافته
   local changed_css
-  changed_css=$(echo "$changed" | grep -E '\.css$' | tr '\n' ' ')
+  changed_css=$(echo "$changed" | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done | grep -E '\.css$' | tr '\n' ' ')
   if [ -n "${changed_css// }" ]; then check_css_balance $changed_css; else
     hdr "۳) بررسی ساختار CSS"; note "فایل CSS تغییر نکرده"
   fi

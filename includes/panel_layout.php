@@ -31,7 +31,6 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
             ['exams','آزمون‌ساز','clipboard','admin/exams.php'],
             ['internal_exam','تحلیل آزمون','chart','admin/internal_exam_reports.php'],
             ['meetings','جلسات','calendar','admin/schedule_meeting.php'],
-            ['online_sessions','جلسات آنلاین','video','admin/online_sessions.php'],
             ['messages','پیام‌ها','message','admin/messages.php'],
             is_chief_advisor() ? ['chat_users','کاربران چت','message','admin/chat_users.php'] : null,
             is_chief_advisor() ? ['advisors','مشاوران','users','admin/advisors.php'] : null,
@@ -52,7 +51,6 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
             ['exams','آزمون‌ها','clipboard','student/exams.php'],
             ['exam_analyses','تحلیل آزمون','chart','student/exam_analyses.php'],
             ['meetings','جلسات','calendar','student/meetings.php'],
-            ['online_sessions','جلسات آنلاین','video','student/online_sessions.php'],
             ['messages','پیام‌ها','message','student/messages.php'],
         ],
         'other' => [
@@ -78,22 +76,58 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
 <div class="app-shell">
   <div class="sidebar-overlay" data-side-close></div>
   <aside class="sidebar" id="sidebar">
+    <?php
+    // نمادهای خطی ۲۴px (طراحی مرجع) — فقط مخصوص سایدبار؛ داده‌ها از منوی پروژه می‌آیند.
+    $sideSym = [
+        'home'=>'i-home', 'calendar'=>'i-calendar', 'edit'=>'i-report', 'chart'=>'i-chart',
+        'clipboard'=>'i-clipboard', 'message'=>'i-message', 'book'=>'i-help', 'trophy'=>'i-trophy',
+        'settings'=>'i-settings', 'repeat'=>'i-repeat', 'user'=>'i-user', 'users'=>'i-users',
+    ];
+    $sideDefs = '<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>'
+        . '<linearGradient id="logoPage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ffc8"/><stop offset="1" stop-color="#a4c66e"/></linearGradient>'
+        . '<linearGradient id="logoOrbit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c37a"/><stop offset="1" stop-color="#d7ff8f"/></linearGradient>'
+        . '</defs>'
+        . '<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></symbol>'
+        . '<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/><path d="M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01"/></symbol>'
+        . '<symbol id="i-report" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="m8 15 2 2 5-5"/></symbol>'
+        . '<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>'
+        . '<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v5M8 21h8M9 18h6"/></symbol>'
+        . '<symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></symbol>'
+        . '<symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="2" width="6" height="5" rx="2"/><path d="M8 12h8M8 16h5"/></symbol>'
+        . '<symbol id="i-analysis" viewBox="0 0 24 24"><path d="M3 21h18M5 21V11M11 21V5M17 21v-7M23 21H1"/><path d="m5 8 5-4 5 3 5-5"/></symbol>'
+        . '<symbol id="i-session" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18"/><circle cx="12" cy="15" r="3"/><path d="M12 13v2l1.5 1"/></symbol>'
+        . '<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></symbol>'
+        . '<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.3 2c-1.1.8-1.8 1.3-1.8 2.5M12 17h.01"/></symbol>'
+        . '<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M8 12h10"/></symbol>'
+        . '<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>'
+        . '<symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></symbol>'
+        . '<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3-1.5-4.8-4-5.4"/></symbol>'
+        . '<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>'
+        . '<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>'
+        . '</svg>';
+    $sideIcon = function (string $ic) use ($sideSym): string {
+        return '<span class="nav-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#' . ($sideSym[$ic] ?? 'i-home') . '"></use></svg></span>';
+    };
+    ?>
+    <div class="sidebar-glass" aria-hidden="true"></div>
+    <?= $sideDefs ?>
     <div class="side-head">
       <?= brand_block() ?>
-      <button type="button" class="side-collapse" data-side-toggle data-tip="جمع کردن منو" aria-label="تغییر حالت منو" aria-expanded="true" aria-controls="sidebar"><?= icon('chevron-right', 18) ?></button>
+      <button type="button" class="side-collapse" data-side-toggle data-tip="جمع کردن منو" aria-label="تغییر حالت منو" aria-expanded="true" aria-controls="sidebar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chevron"></use></svg></button>
     </div>
-    <nav class="side-nav">
-      <span class="label">منو اصلی</span>
+    <div class="header-line" aria-hidden="true"></div>
+    <div class="menu-caption"><span>منو اصلی</span></div>
+    <nav class="side-nav" aria-label="ناوبری اصلی">
       <?php foreach ($items['main'] as [$key,$label,$ic,$href]):
         $cnt = $key==='messages' ? $msgCount : 0; ?>
       <a href="<?= url($href) ?>" class="side-link <?= $active===$key?'active':'' ?>" data-tip="<?= e($label) ?>">
-        <?= icon($ic,20) ?> <span><?= e($label) ?></span>
+        <?= $sideIcon($ic) ?><span class="nav-label"><?= e($label) ?></span>
         <?php if ($cnt>0): ?><span class="badge-count"><?= fa_num($cnt) ?></span><?php endif; ?>
       </a>
       <?php endforeach; ?>
-      <span class="label">حساب</span>
+      <span class="label"><span>حساب</span></span>
       <?php foreach ($items['other'] as [$key,$label,$ic,$href]): ?>
-      <a href="<?= url($href) ?>" class="side-link <?= $active===$key?'active':'' ?>" data-tip="<?= e($label) ?>"><?= icon($ic,20) ?> <span><?= e($label) ?></span></a>
+      <a href="<?= url($href) ?>" class="side-link <?= $active===$key?'active':'' ?>" data-tip="<?= e($label) ?>"><?= $sideIcon($ic) ?><span class="nav-label"><?= e($label) ?></span></a>
       <?php endforeach; ?>
     </nav>
     <div class="side-foot">
@@ -104,8 +138,8 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
           <div class="rl"><?= $role==='admin' ? 'مشاور' : (e($u['field'] ?? 'دانش‌آموز')) ?></div>
         </div>
       </div>
-      <a href="<?= url('pwa_help.php') ?>" class="side-link" data-tip="نصب وب‌اپ" style="margin-top:6px;font-size:.82rem;color:var(--text-3)"><?= icon('phone',18) ?> <span>نصب وب‌اپ</span></a>
-      <a href="<?= url('auth/logout.php') ?>" class="side-link" data-tip="خروج از حساب" style="margin-top:6px;color:var(--danger)"><?= icon('logout',20) ?> <span>خروج</span></a>
+      <a href="<?= url('pwa_help.php') ?>" class="side-link muted" data-tip="نصب وب‌اپ" style="margin-top:6px"><?= $sideIcon('phone') ?><span class="nav-label">نصب وب‌اپ</span></a>
+      <a href="<?= url('auth/logout.php') ?>" class="side-link danger" data-tip="خروج از حساب" style="margin-top:6px"><?= $sideIcon('logout') ?><span class="nav-label">خروج</span></a>
     </div>
   </aside>
 

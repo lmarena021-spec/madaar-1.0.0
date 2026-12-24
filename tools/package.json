@@ -10,6 +10,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "php-parser": "^3.7.0"
+    "@sparticuz/chromium": "^158.0.1",
+    "php-parser": "^3.7.0",
+    "playwright-core": "^1.66.1"
   }
 }
