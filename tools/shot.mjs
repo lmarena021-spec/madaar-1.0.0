@@ -45,9 +45,35 @@ const noH0 = await page.evaluate(() => {
 assert(noH0.s <= 0 && noH0.n <= 0, `حالت باز بدون اسکرول افقی (sidebar=${noH0.s}, nav=${noH0.n})`);
 await page.screenshot({ path: `${SHOTS}/01_desktop_expanded.png` });
 
-// 2) کلیک دکمه جمع‌وجور
-await page.click('[data-side-toggle]');
-await page.waitForTimeout(500);
+// 1b) رگرسیون: تولتیپ دکمه جمع‌وجور نباید بریده شود و نباید اسکرول افقی بسازد
+await page.hover('[data-side-toggle]');
+await page.waitForTimeout(300);
+const tipT = await page.evaluate(() => {
+  const b = document.querySelector('[data-side-toggle]');
+  const cs = getComputedStyle(b, '::after');
+  const sb = getComputedStyle(document.getElementById('sidebar'));
+  return { content: cs.content, overflow: sb.overflow, docW: document.documentElement.scrollWidth, vw: innerWidth };
+});
+assert(tipT.content.includes('جمع کردن منو'), `محتوای تولتیپ دکمه (content=${tipT.content})`);
+assert(tipT.overflow !== 'hidden', `overflow سایدبار="${tipT.overflow}" — تولتیپ بریده نمی‌شود`);
+assert(tipT.docW <= tipT.vw, `بدون اسکرول افقی با تولتیپ باز (${tipT.docW} <= ${tipT.vw})`);
+await page.screenshot({ path: `${SHOTS}/08_toggle_tooltip.png` });
+await page.mouse.move(720, 500);
+
+// 2) کلیک دکمه جمع‌وجور + سنجش روانی انیمیشن
+const tglFps = await page.evaluate(() => new Promise((res) => {
+  let f = 0;
+  const t0 = performance.now();
+  document.querySelector('[data-side-toggle]').click();
+  const step = () => {
+    f++;
+    const dt = performance.now() - t0;
+    if (dt < 500) requestAnimationFrame(step);
+    else res(f / (dt / 1000));
+  };
+  requestAnimationFrame(step);
+}));
+assert(tglFps >= 30, `FPS انیمیشن باز/بسته = ${tglFps.toFixed(0)} (انتظار ≥30)`);
 assert(await page.evaluate(() => document.documentElement.classList.contains('side-collapsed')), 'کلاس side-collapsed اعمال شد');
 const sb2 = await page.evaluate(() => document.getElementById('sidebar').getBoundingClientRect().width);
 assert(Math.abs(sb2 - 80) < 3, `عرض ریل جمع‌شده = ${Math.round(sb2)} (انتظار ~80)`);
