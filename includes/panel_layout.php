@@ -29,11 +29,11 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
             ['student_reports','گزارش حرفه‌ای','edit','admin/student_reports.php'],
             ['reports','گزارش عملکرد','chart','admin/reports.php'],
             ['exams','آزمون‌ساز','clipboard','admin/exams.php'],
-            ['internal_exam','تحلیل آزمون','chart','admin/internal_exam_reports.php'],
-            ['meetings','جلسات','calendar','admin/schedule_meeting.php'],
+            ['internal_exam','تحلیل آزمون','analysis','admin/internal_exam_reports.php'],
+            ['meetings','جلسات','session','admin/schedule_meeting.php'],
             ['messages','پیام‌ها','message','admin/messages.php'],
-            is_chief_advisor() ? ['chat_users','کاربران چت','message','admin/chat_users.php'] : null,
-            is_chief_advisor() ? ['advisors','مشاوران','users','admin/advisors.php'] : null,
+            is_chief_advisor() ? ['chat_users','کاربران چت','chat','admin/chat_users.php'] : null,
+            is_chief_advisor() ? ['advisors','مشاوران','advisor','admin/advisors.php'] : null,
         ]),
         'other' => [
             ['guide','راهنما','book','admin/guide.php'],
@@ -45,12 +45,12 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
             ['dashboard','خانه','home','student/dashboard.php'],
             ['plan','برنامه','calendar','student/plan.php'],
             ['reports','گزارش','edit','student/reports.php?type=daily'],
-            ['progress','پیشرفت','chart','student/progress.php'],
-            ['ranks','رتبه‌ها','trophy','student/ranks.php'],
+            ['progress','پیشرفت','trend','student/progress.php'],
+            ['ranks','رتبه‌ها','rank','student/ranks.php'],
             ['reviews','مرور','repeat','student/reviews.php'],
             ['exams','آزمون‌ها','clipboard','student/exams.php'],
-            ['exam_analyses','تحلیل آزمون','chart','student/exam_analyses.php'],
-            ['meetings','جلسات','calendar','student/meetings.php'],
+            ['exam_analyses','تحلیل آزمون','analysis','student/exam_analyses.php'],
+            ['meetings','جلسات','session','student/meetings.php'],
             ['messages','پیام‌ها','message','student/messages.php'],
         ],
         'other' => [
@@ -82,6 +82,8 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
         'home'=>'i-home', 'calendar'=>'i-calendar', 'edit'=>'i-report', 'chart'=>'i-chart',
         'clipboard'=>'i-clipboard', 'message'=>'i-message', 'book'=>'i-help', 'trophy'=>'i-trophy',
         'settings'=>'i-settings', 'repeat'=>'i-repeat', 'user'=>'i-user', 'users'=>'i-users',
+        'session'=>'i-session', 'analysis'=>'i-analysis', 'chat'=>'i-chat',
+        'advisor'=>'i-advisor', 'rank'=>'i-rank', 'trend'=>'i-trend',
     ];
     $sideDefs = '<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>'
         . '<linearGradient id="logoPage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8ffc8"/><stop offset="1" stop-color="#a4c66e"/></linearGradient>'
@@ -103,6 +105,10 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
         . '<symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></symbol>'
         . '<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 21c0-3-1.5-4.8-4-5.4"/></symbol>'
         . '<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>'
+        . '<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/><circle cx="8.5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="15.5" cy="12" r="1"/></symbol>'
+        . '<symbol id="i-advisor" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4" height="6.5" rx="2"/><rect x="17.5" y="13.5" width="4" height="6.5" rx="2"/><path d="M20 20a3 3 0 0 1-3 3h-3.5"/></symbol>'
+        . '<symbol id="i-rank" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="4" y="14" width="4.5" height="6" rx="1"/><rect x="9.75" y="8" width="4.5" height="12" rx="1"/><rect x="15.5" y="16" width="4.5" height="4" rx="1"/></symbol>'
+        . '<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M15.5 8H20v4.5"/></symbol>'
         . '<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>'
         . '</svg>';
     $sideIcon = function (string $ic) use ($sideSym): string {
@@ -155,18 +161,14 @@ function panel_start(string $title, string $subtitle, string $role, string $acti
       <div class="tb-actions">
         <?php if ($role === 'admin' || $role === 'advisor'): ?>
       <?php if (($u['role'] ?? '') !== 'advisor' || advisor_can_access_page((int)$u['id'], 'guide')): ?>
-      <a href="<?= url('admin/guide.php') ?>" class="btn btn-ghost btn-sm flex items-center gap-1.5" style="font-weight: 900; border: 1px solid var(--gold); border-radius: 12px; height: 38px; color: var(--gold-light);">
-        📖 <span>راهنما</span>
-      </a>
+      <a href="<?= url('admin/guide.php') ?>" class="tb-guide gold"><?= icon('book-open',17) ?><span>راهنما</span></a>
       <?php endif; ?>
         <?php else: ?>
-      <a href="<?= url('student/guide.php') ?>" class="btn btn-ghost btn-sm flex items-center gap-1.5" style="font-weight: 900; border: 1px solid var(--sage); border-radius: 12px; height: 38px; color: var(--sage-light);">
-        📖 <span>راهنما</span>
-      </a>
+      <a href="<?= url('student/guide.php') ?>" class="tb-guide sage"><?= icon('book-open',17) ?><span>راهنما</span></a>
         <?php endif; ?>
         <a href="<?= url($role==='admin'?'admin/messages.php':'student/messages.php') ?>" class="tb-btn" data-tip="پیام‌ها"><?= icon('message',20) ?><?php if($msgCount>0):?><span class="dot"></span><?php endif;?></a>
         <button class="tb-btn" id="notifBtn" data-tip="اعلان‌ها"><?= icon('bell',20) ?><?php if($notifCount>0):?><span class="dot"></span><?php endif;?></button>
-        <span class="badge badge-sage" style="padding:8px 12px"><?= icon('fire',15) ?> <span data-live-streak><?= fa_num($u['streak'] ?? 0) ?></span> روز</span>
+        <span class="tb-streak"><?= icon('fire',16) ?><span data-live-streak><?= fa_num($u['streak'] ?? 0) ?></span><span>روز</span></span>
       </div>
     </header>
     <main class="content">

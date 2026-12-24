@@ -14,6 +14,8 @@ function icon(string $name, int $size = 22, string $cls = ''): string
         'list'      => '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
         'tasks'     => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l2 2 4-4"/>',
         'chart'     => '<path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 4-5"/>',
+        'trend'     => '<path d="M3 17l6-6 4 4 7-7"/><path d="M15.5 8H20v4.5"/>',
+        'rank'      => '<path d="M3 21h18"/><rect x="4" y="14" width="4.5" height="6" rx="1"/><rect x="9.75" y="8" width="4.5" height="12" rx="1"/><rect x="15.5" y="16" width="4.5" height="4" rx="1"/>',
         'bar'       => '<path d="M3 21h18"/><rect x="5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="16" y="13" width="3" height="5" rx="1"/>',
         'pie'       => '<path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/>',
         'message'   => '<path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5z"/>',
