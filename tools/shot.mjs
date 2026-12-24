@@ -35,7 +35,7 @@ await page.waitForTimeout(400);
 assert(!(await page.evaluate(() => document.documentElement.classList.contains('side-collapsed'))), 'شروع در حالت باز');
 const w1 = await page.evaluate(() => document.querySelector('.app-shell').getBoundingClientRect().width);
 const sb1 = await page.evaluate(() => document.getElementById('sidebar').getBoundingClientRect().width);
-assert(Math.abs(sb1 - 340) < 2, `عرض سایدبار باز = ${Math.round(sb1)} (انتظار 340)`);
+assert(Math.abs(sb1 - 256) < 2, `عرض سایدبار باز = ${Math.round(sb1)} (انتظار 256)`);
 // در حالت باز هم نباید هیچ اسکرول افقی وجود داشته باشد
 const noH0 = await page.evaluate(() => {
   const s = document.getElementById('sidebar');
@@ -50,7 +50,7 @@ await page.click('[data-side-toggle]');
 await page.waitForTimeout(500);
 assert(await page.evaluate(() => document.documentElement.classList.contains('side-collapsed')), 'کلاس side-collapsed اعمال شد');
 const sb2 = await page.evaluate(() => document.getElementById('sidebar').getBoundingClientRect().width);
-assert(Math.abs(sb2 - 92) < 3, `عرض ریل جمع‌شده = ${Math.round(sb2)} (انتظار ~92)`);
+assert(Math.abs(sb2 - 80) < 3, `عرض ریل جمع‌شده = ${Math.round(sb2)} (انتظار ~80)`);
 const labelHidden = await page.evaluate(() => {
   const l = document.querySelector('.side-link .nav-label');
   if (!l) return false;
@@ -108,7 +108,7 @@ await page.click('[data-side-toggle]');
 await page.waitForTimeout(500);
 assert(!(await page.evaluate(() => document.documentElement.classList.contains('side-collapsed'))), 'بازگشت به حالت باز');
 const sb3 = await page.evaluate(() => document.getElementById('sidebar').getBoundingClientRect().width);
-assert(Math.abs(sb3 - 340) < 2, `عرض دوباره = ${Math.round(sb3)}`);
+assert(Math.abs(sb3 - 256) < 2, `عرض دوباره = ${Math.round(sb3)}`);
 await page.screenshot({ path: `${SHOTS}/05_desktop_reexpanded.png` });
 
 // تولتیپ در حالت باز نباید نمایش داده شود (برچسب خود لینک دیده می‌شود)
